@@ -168,7 +168,7 @@ const photoSelection=[
 ];
 const illustrated=[
  [8,"The Correction Tour","Amy with her cigarette holder and Nathan with his keyboard."],
- ["tour-stage","The Correction Tour","Amy sings and Nathan plays the keyboard under red velvet curtains."],
+ ["tour-stage","On stage","Amy sings and Nathan plays the keyboard under red velvet curtains."],
  ["monkey-dance","Monkey Dance","Amy leads the aerobics routine at Adelaide’s Feast Festival in 2007."],
  ["correct","Correct","Amy and Nathan perform ‘Correct’ against the game show clock at Feast Festival in 2008."],
  ["love-song","Love Song","Four surveillance cameras follow Amy through the lounge, kitchen, bathroom and bedroom."],

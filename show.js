@@ -235,7 +235,8 @@ function showReel(group){
  visibleFilms.forEach(i=>{
   const f=films[i],b=tag('button');
   b.dataset.id=i;
-  b.innerHTML='<span><img src="'+shot(i)+'" alt="" width="640" height="360"><time>'+f.duration+'</time></span><strong>'+f.title+'</strong>';
+  const wide=['EvKmX--pTF8','MNiO_2MVk4A','S0bE8Lu-Qo0','W9CGoNLiZJM'].includes(f.id);
+  b.innerHTML='<span><img src="'+shot(i)+'" alt="" width="640" height="'+(wide?360:480)+'"></span><strong>'+f.title+' <time>'+f.duration+'</time></strong>';
   b.setAttribute('aria-label','Play '+f.title+' · '+f.year+' · '+f.duration);
   b.setAttribute('aria-haspopup','dialog');
   b.onclick=()=>{if(channel!==i)tune(i);loadMedia(i,visibleFilms)};

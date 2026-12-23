@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="none">
+ <path d="M4 5 Q80 2 161 4 T315 3 Q318 60 316 117 L317 195 Q240 193 159 196 T4 195 Q6 160 4 102 T5 3" vector-effect="non-scaling-stroke" stroke="#dc4936" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M12 7 Q55 5 105 6 M219 193 L307 192 M314 182 L314 144" vector-effect="non-scaling-stroke" stroke="#c83d2b" opacity=".84" stroke-width=".85" stroke-linecap="round" fill="none"/>
+</svg>
