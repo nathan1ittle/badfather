@@ -1,0 +1,44 @@
+/* Optional cookie controls. Keep the artwork and player usable until a choice is made. */
+footer [data-privacy]{text-transform:none;letter-spacing:normal}
+.post-footer>div,.exit{flex-wrap:wrap}
+#cookie-prompt,#cookie-choices{
+ --focus:var(--rouge);color:var(--ink);background:var(--ivory);
+ border:5px double var(--rouge);box-shadow:0 .65rem 2rem #140b0e55;
+ font:400 1rem/1.45 var(--ui);text-align:left;
+}
+#cookie-prompt{
+ position:fixed;z-index:21;inset:auto auto max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));
+ padding:1.05rem 1.25rem;width:min(28.5rem,100% - 2rem);
+ max-height:calc(100dvh - 2rem);overflow:auto;
+}
+body.listening #cookie-prompt{bottom:7rem;max-height:calc(100dvh - 8rem)}
+#cookie-choices{
+ position:fixed;inset:0;width:min(34rem,100% - 2rem);margin:auto;
+ height:fit-content;max-height:calc(100dvh - 2rem);overflow:auto;
+ padding:clamp(1.25rem,4vw,2rem);
+}
+#cookie-choices::backdrop{background:#140b0edb}
+#cookie-choices h2{font-size:clamp(2.25rem,6vw,3.25rem);padding-right:2.1rem;color:var(--rouge)}
+#cookie-choices p{margin:1rem 0;text-wrap:pretty}
+#cookie-choices label{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem 0;cursor:pointer}
+#cookie-choices b{display:block;margin-bottom:.18rem}
+#cookie-choices input{width:1.3rem;height:1.3rem;margin:.1rem 0 0;accent-color:var(--rouge);flex:none}
+#cookie-choices .cookie-close{position:absolute;right:.55rem;top:.55rem;min-width:44px;min-height:44px;font:400 2rem/1 var(--ui)}
+.cookie-buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.cookie-buttons button{
+ flex:1 0 auto;min-height:44px;padding:.6rem .8rem;color:var(--ivory);
+ background:var(--rouge);font:700 .94rem/1.25 var(--ui);
+}
+.cookie-buttons button:hover{background:var(--ink)}
+.cookie-buttons .cookie-link{background:none;color:var(--rouge);text-decoration:underline;text-underline-offset:.22em}
+.cookie-buttons .cookie-link:hover{background:none;color:var(--ink);text-decoration-thickness:2px}
+@media(max-width:759px){
+ #cookie-prompt{padding:.85rem 1rem}
+ body.listening #cookie-prompt{bottom:9.5rem;max-height:calc(100dvh - 10.5rem)}
+ .post-footer>div{gap:.3rem 1.1rem}
+}
+@media(max-width:390px){
+ .cookie-buttons .cookie-link{flex-basis:100%}
+ .cookie-buttons button{padding:.55rem .42rem;font-size:.9rem}
+}
+@media(max-height:320px){body.listening #cookie-prompt{top:.5rem;bottom:auto;max-height:45dvh}}

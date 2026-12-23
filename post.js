@@ -1,0 +1,86 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const eye=$('#eye'),map=$('#map'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(paused){
+ document.documentElement.classList.toggle('still',paused);
+ document.documentElement.classList.toggle('allow',!paused);
+ if(paused)$('#iris').style.transform='';
+ document.querySelectorAll('[data-motion]').forEach(b=>{
+  b.textContent=paused?'Play motion':'Pause motion';b.onclick=()=>setMotion(!paused);
+ });
+}
+setMotion(reduced.matches);
+reduced.addEventListener?.('change',e=>setMotion(e.matches));
+$('[data-year]').textContent=new Date().getFullYear();
+eye.onclick=()=>{eye.setAttribute('aria-expanded','true');map.showModal()};
+map.querySelector('.dismiss').onclick=()=>map.close();
+map.addEventListener('close',()=>{eye.setAttribute('aria-expanded','false');eye.focus({preventScroll:true})});
+map.addEventListener('click',e=>{if(e.target===map||e.target.closest('a'))map.close()});
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||map.open||document.documentElement.classList.contains('still'))return;
+ const r=eye.getBoundingClientRect(),x=e.clientX-r.left-r.width*.5,y=e.clientY-r.top-r.height*.38,d=Math.max(68,Math.hypot(x,y));
+ $('#iris').style.transform='translate('+x/d*7+'px,'+y/d*3+'px)';
+},{passive:true});
+document.documentElement.onpointerleave=()=>$('#iris').style.transform='';
+for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener'}
+for(const a of document.querySelectorAll('#map nav a,.hot[href]')){
+ const lit=state=>document.querySelectorAll('#map a[href="'+a.getAttribute('href')+'"]').forEach(q=>q.classList.toggle('lit',state));
+ a.onmouseenter=a.onfocus=()=>lit(true);a.onmouseleave=a.onblur=()=>lit(false);
+}
+
+// Keep send disabled until a dedicated form exists and release is approved.
+const account='21547921';
+const formId='';
+const approved=false;
+const enabled=approved && ['badfather.com.au','www.badfather.com.au'].includes(location.hostname) && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(formId);
+const enquiry=$('#enquiry');
+if(enquiry){
+ const send=enquiry.querySelector('button'),note=$('#form-note'),alert=$('#response');
+ if(enabled){
+  send.textContent='Send message';
+  note.textContent='We use HubSpot to receive your details and reply to your message.';
+ }
+ const keys=['firstname','lastname','email','message'];
+ const controls=keys.map(name=>enquiry.elements.namedItem(name));
+ controls.forEach(input=>input.addEventListener('input',()=>input.setCustomValidity('')));
+ enquiry.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(send.disabled)return;
+  alert.textContent='';
+  for(const field of controls){
+   if(!field.value.trim())field.setCustomValidity('Please fill in this field.');
+  }
+  if(!enquiry.reportValidity())return;
+  if(!enabled){
+   enquiry.reset();
+   location.assign('thank-you.html');
+   return;
+  }
+  const fields=controls.map(el=>({objectTypeId:'0-1',name:el.name,value:el.value.trim()}));
+  const context={pageUri:location.origin+location.pathname,pageName:document.title};
+  send.disabled=true;send.textContent='Sending…';enquiry.setAttribute('aria-busy','true');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+   const result=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+account+'/'+formId,{
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+    body:JSON.stringify({fields,context}),signal:controller.signal
+   });
+   if(!result.ok){
+    alert.textContent=result.status===429?'Please wait a moment before trying again.':'We couldn’t send your message. Check your details and try again.';
+    return;
+   }
+   document.dispatchEvent(new Event("enquiry:accepted"));
+   enquiry.reset();
+   location.replace('thank-you.html#received');
+  }catch{
+   alert.textContent='We couldn’t confirm delivery. Your message is still here. Check your connection before trying again.';
+  }finally{
+   clearTimeout(timeout);send.disabled=false;send.textContent='Send message';enquiry.removeAttribute('aria-busy');
+  }
+ });
+ enquiry.querySelector('fieldset').disabled=false;
+}else if(enabled && document.body.classList.contains("thank-you-page")){
+ $('#receipt-note').hidden=true;
+ if(location.hash==='#received')$('#received').textContent='We’ve received your message. Thanks for getting in touch.';
+}

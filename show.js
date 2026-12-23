@@ -1,0 +1,380 @@
+'use strict';
+// Run directly from disk or as a static site.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, body=document.body;
+const tag=(name,attrs={})=>Object.assign(document.createElement(name),attrs);
+const icon=(name,extra='')=>'<svg aria-hidden="true" class="'+extra+'"><use href="#'+name+'"/></svg>';
+const img=x=>window.artFiles?.[x] || x;
+const art=x=>img('art/'+(typeof x==='number'?String(x).padStart(2,'0'):x)+'.webp');
+const shot=x=>img('film/'+films[x].id+'.jpg');
+const pad=n=>String(n).padStart(2,'0'), clock=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let still=reduced.matches;
+let toastTimer;
+function tell(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4800)}
+function motion(s){
+ still=s; root.classList.toggle('still',s);root.classList.toggle('allow',!s);
+ $$('[data-motion]').forEach(b=>b.textContent=s?'Play motion':'Pause motion');
+ if(s){$('#iris').style.transform='';$('.house').style.removeProperty('--scrollstage')}
+}
+motion(still);reduced.addEventListener?.('change',e=>motion(e.matches));
+$$('[data-motion]').forEach(b=>b.onclick=()=>motion(!still))
+const turn=(el,frames,duration=500)=>{if(!still && el.animate)el.animate(frames,{duration,easing:'cubic-bezier(.2,.8,.25,1)'})};
+const map=$('#map'),eye=$('#eye'),viewer=$('#viewer'),player=$('#player');
+let lastFocus=null;
+function modal(d){
+ let other=$('dialog[open]');
+ if(!other)lastFocus=document.activeElement;
+ else if(d!==other)other.close();
+ if(!d.open)d.showModal();d.scrollTop=0;
+}
+function closeModal(d){d.close();if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+for(let d of $$('dialog')){
+ d.querySelector('.dismiss').onclick=()=>closeModal(d);
+ d.addEventListener('click',e=>{if(e.target===d)closeModal(d)})
+ d.addEventListener('cancel',e=>{e.preventDefault();closeModal(d)})
+}
+function openMap(e){
+ map.style.setProperty('--ox',e.currentTarget===eye?'95%':'50%');
+ map.style.setProperty('--oy',e.currentTarget===eye?'6%':'85%');
+ eye.setAttribute('aria-expanded','true');modal(map)
+}
+$('#jubilee').onclick=()=>modal($('#anniversary'));
+if(location.hash==='#xy')location.replace('#about');
+if(location.hash==='#contact')location.replace('contact.html');
+eye.onclick=openMap;$$('[data-map]').forEach(b=>b.onclick=openMap);
+map.addEventListener('close',()=>eye.setAttribute('aria-expanded','false'));
+const shutter=$('#iris-cover');
+function visit(id,transition=true){
+ const dest=document.getElementById(id);if(!dest)return;
+ function move(){
+  $('#mast').classList.toggle('compact',id!=='home');
+  dest.scrollIntoView({block:'start'});
+  dest.focus({preventScroll:true});syncMast()
+ }
+ if($('dialog[open]'))$('dialog[open]').close();
+ if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch{}}
+ if(still||!transition){move();return}
+ shutter.classList.remove('run');void shutter.offsetWidth;shutter.classList.add('run');setTimeout(move,270)
+}
+shutter.onanimationend=e=>{if(e.target===shutter)shutter.classList.remove('run')};
+window.addEventListener('popstate',()=>{$('dialog[open]')?.close();requestAnimationFrame(syncMast)})
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ visit(a.getAttribute('href').slice(1))
+}));
+$('.field').onclick=()=>visit('gallery')
+for(const a of $$('#map nav a,.hot[href]')){
+ let lit=state=>{$$('#map a[href="'+a.getAttribute('href')+'"]').forEach(q=>q.classList.toggle('lit',state))};
+ a.onmouseenter=a.onfocus=()=>lit(true);a.onmouseleave=a.onblur=()=>lit(false)
+}
+const mast=$('#mast'),house=$('.stage'),links=$$('.links a[href^="#"]');
+const stops=links.map(a=>$(a.getAttribute('href')));
+let tick=false;
+function syncMast(){
+ tick=false;
+ let y=scrollY;
+ mast.classList.toggle('compact',y>house.offsetHeight*.47);
+ if(!still && y<house.offsetHeight*1.14)$('.house').style.setProperty('--scrollstage',Math.max(y*.18,0)+'px');
+ let ix=stops.findLastIndex(sec=>sec.getBoundingClientRect().top<innerHeight*.42);
+ if(y+innerHeight>=document.documentElement.scrollHeight-6)ix=stops.length-1;
+ links.forEach((a,i)=>i===ix?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+function onScroll(){if(!tick)requestAnimationFrame(syncMast);tick=true}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',syncMast)
+document.addEventListener('pointermove',e=>{
+ if(still||e.pointerType!=='mouse'||map.open)return;
+ let r=eye.getBoundingClientRect(),x=e.clientX-r.left-r.width*.5,y=e.clientY-r.top-r.height*.38,d=Math.max(68,Math.hypot(x,y));
+ $('#iris').style.transform='translate('+x/d*7+'px,'+y/d*3+'px)';
+},{passive:true})
+document.documentElement.onpointerleave=()=>$('#iris').style.transform='';
+for(const [j,[x,y,w]] of [[21,27,12],[4,37,9],[53,33,21],[82,40,10],[95,23,10],[17,47,15],[84,20,17],[49,45,9],[28,20,7],[9,48,6],[91,51,11],[74,26,9],[43,25,11],[58,21,6],[6,21,8]].entries()){
+ let star=tag('i');star.innerHTML=icon('star');let node=star.firstChild;
+ node.style.cssText='left:'+x+'%;top:'+y+'%;--w:'+w+'px;--s:'+(2+j*.11)+'s;--wait:-'+(j*1.4)+'s';$('#sky').append(node);
+}
+if('IntersectionObserver' in window){
+ const scenes=new IntersectionObserver(items=>items.forEach(({isIntersecting,target})=>{
+ if(!isIntersecting)return;
+ turn(target,[{opacity:.43,transform:'translateY(34px)'},{opacity:1,transform:'none'}],770);scenes.unobserve(target)
+ }),{threshold:.075});
+ $$('.scene>.wrap,.street').forEach(el=>scenes.observe(el));
+}
+const ep='https://music.apple.com/au/album/demonstration-ep/1281565945';
+const audio=new Audio();audio.preload='none';
+const deck=$('#deck'),playPause=$('#playpause'),position=$('#time'),cover=$('#cover');
+let current=1,loaded=-1,side='drawn';
+function setCover(src,alt,crop){
+ $('#record').classList.toggle('framed',side==='original');
+ if(cover.getAttribute('src')!==src||cover.style.objectPosition!==crop)turn(cover,[{opacity:.3,transform:'translateX(6%) rotateY(-20deg)'},{opacity:1,transform:'none'}],370);
+ cover.src=src;cover.alt=alt;cover.style.objectPosition=crop||'center'
+}
+function choose(i){
+ current=(i+songs.length)%songs.length;
+ let song=songs[current];
+ side='song';setCover(art(song.plate),song.alt,song.side);
+ $('#original').textContent='See original cover';$('#watchtrack span').textContent='Watch '+(current===2?'the video':song.title);
+ $('#watchtrack').setAttribute('aria-label','Watch '+song.title);
+ setButtons()
+}
+$('#original').onclick=()=>{
+ if(side==='original'){side='drawn';setCover(art(6),'Demonstration, illustrated sleeve','center');$('#original').textContent='See original cover'}
+ else {side='original';setCover(img('art/demonstration.jpg'),'Demonstration, original EP cover','center');$('#original').textContent='See illustration'}
+ setButtons()
+};
+function setButtons(){
+ const playing=!audio.paused && !audio.ended;
+ body.classList.toggle('playing',playing);
+ playPause.innerHTML=icon(playing?'pause':'play');
+ playPause.setAttribute('aria-label',playing?'Pause':'Play preview');
+ $('#listen span:last-child').textContent=playing?'Pause':'Listen';
+ $('#listen').setAttribute('aria-label',(playing?'Pause ':'Play a preview of ')+songs[current].title);
+ $$('.track').forEach((b,i)=>{
+ const active=deck.hidden?(side==='song'&&current===i):loaded===i,plays=loaded===i&&playing;
+ if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ b.querySelector('.trackeye').hidden=!active;
+ b.querySelector('use').setAttribute('href',plays?'#pause':'#play');
+ b.setAttribute('aria-label',(plays?'Pause ':'Play preview of ')+songs[i].title+', track length '+clock(songs[i].length));
+ })
+}
+$('#songs').replaceChildren();
+songs.forEach((s,i)=>{
+ let b=tag('button',{className:'track'});
+ b.innerHTML='<span class="position">'+pad(i+1)+'</span><img class="trackeye" hidden src="'+img('art/Eye.svg')+'" alt=""><strong>'+s.title+'</strong><time>'+clock(s.length)+'</time>'+icon('play');
+ b.onclick=()=>toggleSong(i);
+ b.onpointermove=e=>{if(e.pointerType==='mouse'&&deck.hidden&&(current!==i||side!=='song'))choose(i)};
+ b.onfocus=()=>{if(deck.hidden&&b.matches(':focus-visible'))choose(i)};
+ $('#songs').append(b)
+});
+function startSong(i){
+ if(player.open)player.close();
+ choose(i);
+ const s=songs[current];
+ if(current!==loaded){
+ loaded=current;audio.src=s.preview;position.value=0;$('#elapsed').textContent=$('#end').textContent='0:00';
+ $('#mini').src=art(s.plate);$('#mini').style.objectPosition=s.side;$('#tune').textContent=s.title;$('#apple-link').href=s.url;
+ }
+ deck.hidden=false;body.classList.add('listening');
+ setButtons();
+ const serial=loaded;
+ audio.play().catch(e=>{if(e.name!=='AbortError'&&loaded===serial){
+ tell('Preview unavailable here. Open the song in Apple Music.');$('#apple-link').textContent='Open in Apple Music';setButtons()
+ }})
+}
+function toggleSong(i){if(i===loaded&&!audio.paused)audio.pause();else startSong(i)}
+function stopAudio(){audio.pause();loaded=-1;audio.removeAttribute('src');audio.load();deck.hidden=true;body.classList.remove('listening');setButtons()}
+$('#listen').onclick=()=>toggleSong(current);
+playPause.onclick=()=>toggleSong(current);
+$('#stop').onclick=()=>{stopAudio();(mast.classList.contains('compact')?eye:$('#listen')).focus({preventScroll:true})};
+$('#back').onclick=()=>startSong(current-1);$('#forward').onclick=()=>startSong(current+1);
+audio.onplay=()=>{$('#apple-link').textContent='Preview · Apple Music';setButtons()};
+audio.onpause=audio.onended=setButtons;
+audio.ontimeupdate=()=>{
+ if(!isFinite(audio.duration))return;
+ position.max=audio.duration;position.value=audio.currentTime;
+ $('#elapsed').textContent=clock(audio.currentTime);$('#end').textContent=clock(audio.duration)
+};
+audio.onloadedmetadata=audio.ontimeupdate;
+position.oninput=()=>{if(isFinite(audio.duration))audio.currentTime=Number(position.value)};
+setButtons();
+const playerSlot=$('#player-slot'),now=$('#now'),direct=$('#outgoing');
+let showing=-1;
+function loadMedia(i){
+ audio.pause();
+ const album=i===-1;
+ const url=album?ep:'https://www.youtube.com/watch?v='+films[i].id;
+ const src=album?ep.replace('music.apple','embed.music.apple')+'?theme=dark':'https://www.youtube-nocookie.com/embed/'+films[i].id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+ if(!album&&location.protocol==='file:'){
+  if(player.open)player.close();
+  window.open(url,'_blank','noopener');return;
+ }
+ showing=i;
+ now.textContent=album?'Demonstration':films[i].title;
+ direct.href=url;direct.textContent=album?'Open in Apple Music':'Watch on YouTube';
+ $('#nextFilm').hidden=album;playerSlot.classList.toggle('apple',album);
+ let frame=tag('iframe',{title:now.textContent,allow:'autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'});
+ playerSlot.replaceChildren(frame);modal(player);frame.src=src
+}
+player.onclose=()=>{
+ if(player.open)return;
+ playerSlot.replaceChildren();showing=-1;
+};
+$('#ep').onclick=$('#moremusic').onclick=()=>loadMedia(-1);
+$('#watchtrack').onclick=()=>loadMedia(current);
+$('#nextFilm').onclick=()=>{
+ const queue=visibleFilms.includes(showing)?visibleFilms:programme;
+ loadMedia(queue[(queue.indexOf(showing)+1)%queue.length])
+};
+$$('[data-film]').forEach(b=>b.onclick=()=>loadMedia(+b.dataset.film));
+
+// Videos
+let programme=[1,0,2,3,4,5,6,7,8,9,10,11,12],visibleFilms=programme,channel=1;
+const reel=$('#reel'),screen=$('#projector');
+const groups=$$('.film-navigator .filters button');
+function videoType(i){
+ if(i===1)return 'Original music video';
+ if(i===12)return 'Live on ABC TV';
+ return {Songs:'Music video',Live:'Live performance',Shorts:'Short film'}[films[i].group];
+}
+function tune(i,scroll=false){
+ channel=i;const f=films[i];
+ $('#film-title').textContent=f.title;
+ $('#film-legend').textContent=videoType(i)+' · '+f.year+' · '+f.duration;
+ $('#synopsis').textContent=filmNotes[i];
+ const link=document.querySelector('[data-clip="'+f.id+'"]');
+ $('#watch-page').hidden=!link;
+ if(link)$('#watch-page').href=link.href;
+ screen.querySelector('img').src=shot(i);screen.setAttribute('aria-label','Play '+f.title);
+ $$('#reel button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===i));
+ turn(screen.querySelector('img'),[{filter:'brightness(1.5) grayscale(1)',transform:'scaleY(.06)'},{filter:'brightness(1.1)',transform:'scaleY(1)'},{filter:'none'}],290)
+ if(scroll){let item=$('#reel [aria-pressed=true]');if(item)reel.scrollTo({left:item.offsetLeft-reel.offsetLeft,behavior:still?'instant':'smooth'})}
+}
+function showReel(group){
+ visibleFilms=programme.filter(i=>group==='All'||films[i].group===group);
+ reel.replaceChildren();
+ visibleFilms.forEach(i=>{
+  const f=films[i],b=tag('button');
+  b.dataset.id=i;
+  b.innerHTML='<span class="framed" data-motif="'+filmMounts[i]+'"><img src="'+shot(i)+'" alt="" loading="lazy"><time>'+f.duration+'</time></span><strong>'+f.title+'</strong>';
+  b.setAttribute('aria-label','Select '+f.title+' · '+f.year);
+  b.onclick=()=>{
+   if(channel===i){loadMedia(i);return}
+   tune(i);if(screen.getBoundingClientRect().top<80)screen.scrollIntoView({block:'center',behavior:still?'instant':'smooth'})
+  };
+  reel.append(b)
+ });
+ reel.scrollLeft=0;tune(visibleFilms[0]);updateReel()
+}
+function updateReel(){
+ let end=reel.scrollWidth-reel.clientWidth;
+ $$('[data-reel]').forEach(b=>{b.disabled=b.dataset.reel==='-1'?reel.scrollLeft<4:reel.scrollLeft>=end-4})
+}
+groups.forEach(b=>b.onclick=()=>{
+ groups.forEach(c=>c.setAttribute('aria-pressed',b===c));showReel(b.textContent)
+});
+reel.addEventListener('scroll',updateReel,{passive:true});addEventListener('resize',updateReel)
+$$('[data-reel]').forEach(b=>b.onclick=()=>reel.scrollBy({left:b.dataset.reel*reel.clientWidth*.9,behavior:still?'instant':'smooth'}));
+function dial(dir){
+ const n=visibleFilms.length;tune(visibleFilms[(visibleFilms.indexOf(channel)+dir+n)%n],true)
+}
+$('#turnup').onclick=()=>dial(-1);$('#turndown').onclick=()=>dial(1);
+screen.onclick=$('#watch').onclick=()=>loadMedia(channel);
+showReel('All');
+// The archive
+const drawings=illustrated.map(([k,title,alt])=>({key:k,src:art(k),title,alt}));
+const tallPrints=new Set(['0156','0163','0176','0178']);
+const photos=frames.map(([num,alt])=>({format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num],src:art('TPF_'+num),title:'TasPride, Hobart',alt:'6 November 2009. '+alt}));
+const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
+const allArt=[...drawings,...songbook];
+const prints=$('#prints'),more=$('#allprints');
+let collection=allArt,experience=allArt,frame=0;
+function changeFrame(j){
+ frame=(j+experience.length)%experience.length;
+ const card=experience[frame],full=$('#full'),mount=$('#mount');
+ mount.className=card.format?'framed '+card.format:'';
+ if(card.motif)mount.dataset.motif=card.motif;else delete mount.dataset.motif;
+ if(card.format)mount.dataset.format=card.format;else delete mount.dataset.format;
+ full.src=card.src;full.alt=card.alt;full.classList.toggle('square',!!card.side);full.style.objectPosition=card.side||'center';
+ $('#caption').replaceChildren(tag('strong',{textContent:card.title}),tag('span',{textContent:card.line||card.alt}));
+ let actions=tag('div');
+ function action(label,handler){
+  let b=tag('button',{textContent:label,className:'textlink'});b.onclick=handler;actions.append(b)
+ }
+ if(card.song!==undefined){
+  action('Listen',()=>{viewer.close();startSong(card.song)});
+  action('Watch video',()=>loadMedia(card.song))
+ }
+ if(card.key==='switchboard')action('Contact the band',()=>location.assign('contact.html'));
+ if(card.key==='night')action('See live photo',()=>openViewer(photos,0));
+ if(card.key==='night-phone')action('See live photo',()=>openViewer(photos,6));
+ if(card===photos[0]||card===photos[6])action('See illustration',()=>openViewer(allArt,allArt.findIndex(a=>a.key===(card===photos[0]?'night':'night-phone'))));
+ if(card.key==='street'||card.key==='dan')action('Watch Frosty Dan',()=>loadMedia(1));
+ if(card.key==='klamidia')action('Explore the map',()=>openMap({currentTarget:null}));
+ if(card.key===7)action('See original photo',()=>openViewer(photos,9));
+ if(card===photos[9])action('See illustration',()=>openViewer(allArt,2));
+ if(card.key===10)action('Watch the short',()=>loadMedia(11));
+ if(card.key===9)action('Watch the video',()=>loadMedia(0));
+ if(card.key===6)action('Original cover',()=>openViewer([original],0));
+ if(card===original)action('See illustration',()=>openViewer(allArt,1));
+ $('#caption').append(actions);
+ $('.viewnav').hidden=experience.length<2;
+ $('#count').textContent=pad(frame+1)+' / '+pad(experience.length);
+ turn(card.format?mount:full,[{opacity:.38,transform:'scale(.975)'},{opacity:1,transform:'scale(1)'}],365);
+}
+function openViewer(choices,j){
+ experience=choices;changeFrame(j);modal(viewer);
+ if(viewer.contains(document.activeElement)===false)viewer.querySelector('.dismiss').focus();
+}
+const original={format:'sleeve',title:'Demonstration',src:img('art/demonstration.jpg'),alt:'The original EP sleeve, 2011.'};
+$('#record').onclick=()=>side==='song'?openViewer(songbook,current):side==='original'?openViewer([original],0):openViewer(allArt,1);
+$('#openbook').onclick=()=>openViewer(songbook,side==='song'?current:0);
+$$('[data-art]').forEach(b=>b.onclick=()=>openViewer(allArt,allArt.findIndex(r=>r.key===+b.dataset.art)));
+$('#prevPhoto').onclick=()=>changeFrame(frame-1);$('#nextPhoto').onclick=()=>changeFrame(frame+1);
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')changeFrame(frame-1);if(e.key==='ArrowRight')changeFrame(frame+1)};
+let startTouch=null;
+viewer.ontouchstart=e=>{startTouch=e.touches.length===1?e.touches[0]:null};
+viewer.ontouchend=e=>{if(!startTouch)return;const end=e.changedTouches[0],dx=startTouch.clientX-end.clientX,dy=startTouch.clientY-end.clientY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)changeFrame(frame+Math.sign(dx));startTouch=null};
+function gallery(set,expanded=false){
+ const photo=set==='photos';
+ collection=photo?photos:allArt;
+ const order=photo?[0,9,8,6,7,1,3,4,5,10,2,11]:collection.map((_,i)=>i);
+ const sequence=order.map(i=>collection[i]);
+ $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===set));
+ $('#album-caption').textContent=photo?'TasPride · Brisbane Hotel, Hobart · 6 November 2009':'Illustrated record sleeves, song scenes and tour portraits';
+ prints.replaceChildren();
+ for(const [position,i] of order.entries()){
+  if(!expanded && position===6)break;
+  const card=collection[i],b=tag('button',{className:'print '+(photo?'framed '+card.format:'art')});
+  if(card.motif)b.dataset.motif=card.motif;
+  b.setAttribute('aria-label','Enlarge '+(photo?card.alt:card.title));
+  b.style.setProperty('--tilt',[-2,1.55,-1.2,1.5,-1.4,2][i%6]+'deg');
+  const image=tag('img',{src:card.src,alt:card.alt,loading:'lazy'});
+  if(card.side)image.style.objectPosition=card.side;
+  if(!photo&&!card.side&&card.key!=='night-phone')image.style.aspectRatio='auto';
+  b.append(image);b.onclick=()=>openViewer(sequence,position);prints.append(b)
+ }
+ more.textContent=expanded?'Show fewer':'View all '+collection.length+(photo?' live photos':' illustrations');
+ more.onclick=()=>{gallery(set,!expanded);if(expanded)visit('gallery',false)};
+}
+$$('[data-set]').forEach(b=>b.onclick=()=>{gallery(b.dataset.set);turn(prints,[{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}])});
+gallery('drawings');
+$('#taspride').onclick=()=>{gallery('photos');visit('gallery')};
+$('[data-year]').textContent=new Date().getFullYear();
+$$('a[href^="https://"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+syncMast();
+
+
+// The three pairs share a single original costume sheet.
+let look=0;
+const roles=['The Correction Tour','In concert','On the road','At the palace'];
+$('#costumes').onclick=()=>{
+ look=(look+1)%roles.length;
+ const face=$('.couple img');
+ face.src=art(look?2:8);face.style.objectPosition=['center','left','center','right'][look];
+ face.classList.toggle('dress',!!look);
+ face.alt=['Amy with her cigarette holder. Nathan with an upright keyboard.','X and Y with their red scarves.','X and Y as bikers in black leather.','X and Y in royal dress.'][look];
+ $('#role').textContent=roles[look];
+ $('#portrait-button').onclick=()=>openViewer(allArt,look?6:0);
+ turn(face,[{transform:'translateY(45%)',opacity:0},{transform:'translateY(-3%)',opacity:1,offset:.76},{transform:'none'}],475)
+};
+
+
+// Keep the timing of the transformation relative to the first view of the road.
+const street=$('#frosty-dan'),customer=$('#customer');
+let onStreet=false;
+function playStreet(){
+ street.classList.toggle('running',onStreet&&!document.hidden&&!$('dialog[open]'));
+ customer.setAttribute('aria-label',still?'Change the Frosty Dan costume':'Replay the Frosty Dan costume change');
+}
+new MutationObserver(playStreet).observe(root,{attributes:true,attributeFilter:['class']});
+const curtain=new MutationObserver(playStreet);
+for(const d of $$('dialog'))curtain.observe(d,{attributes:true,attributeFilter:['open']});
+document.addEventListener('visibilitychange',playStreet);
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  onStreet=entry.intersectionRatio>=.62||(entry.intersectionRatio>=.35&&innerHeight<street.clientHeight*.84);playStreet()
+ },{threshold:[0,.35,.62,1]}).observe(street)
+}else{onStreet=true;playStreet()}
+customer.onclick=()=>{
+ if(still){street.dataset.look=street.dataset.look==='disco'?'waiting':'disco';return}
+ street.classList.add('reset');void street.offsetWidth;street.classList.remove('reset')
+};
