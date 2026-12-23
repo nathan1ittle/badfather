@@ -259,20 +259,20 @@ screen.onclick=$('#watch').onclick=()=>loadMedia(channel);
 showReel('All');
 // The archive
 const drawings=illustrated.map(([k,title,alt,side])=>({key:k,src:art(k),title,alt,side}));
-const tallPrints=new Set(['live-floor','PB220065','0156','0163','0176','0178']);
-function livePhoto(num,src,title,alt){
- return {num,src,title,alt,format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num]};
-}
-const feastPhotos=feastFrames.map(([num,title,alt])=>livePhoto(num,art(num),title,'Feast Festival, Adelaide · 22 November 2007. '+alt));
-const tourPhotos=tourFrames.map(([num,title,alt])=>livePhoto(num,img('art/'+num+'.jpg'),title,alt));
-const tasPhotos=tasFrames.map(([num,alt])=>livePhoto(num,art('TPF_'+num),'TasPride, Hobart','Brisbane Hotel · 6 November 2009. '+alt));
-const highlights=['PB220041','take-floor','0164','live-silver','live-backing-singers','0186'];
-const archive=[...feastPhotos,...tourPhotos,...tasPhotos];
-const photos=[...highlights.map(id=>archive.find(photo=>photo.num===id)),...archive.filter(photo=>!highlights.includes(photo.num))];
+const photoShows={
+ feast:'Feast Festival, Adelaide · 22 November 2007',
+ tas:'Brisbane Hotel, Hobart · 6 November 2009'
+};
+const photos=photoSelection.map(([num,title,description,motif,show,illustration])=>{
+ const src=show==='tas'?art('TPF_'+num):show?art(num):img('art/'+num+'.jpg');
+ const alt=photoShows[show]?photoShows[show]+'. '+description:description;
+ return {num,src,title,alt,show,illustration,format:show==='portrait'?'portrait':'landscape',motif};
+});
+const feastPhotos=photos.filter(photo=>photo.show==='feast');
+const tasPhotos=photos.filter(photo=>photo.show==='tas');
 const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
 // Follow the EP cover with all six sleeves in track order.
 const allArt=drawings.flatMap(card=>card.key===6?[card,...songbook]:[card]);
-const liveReferences=new Map([['monkey-dance','PB220041'],['night','0152'],['night-phone','0176'],[7,'0186']]);
 function openArt(key){
  const index=allArt.findIndex(card=>card.key!==undefined&&String(card.key)===String(key));
  if(index>=0)openViewer(allArt,index);
@@ -311,13 +311,11 @@ function changeFrame(j,showPhoto=false){
  }
  if(card.num==='take-floor')action('Watch Take On Me',()=>loadMedia(0));
  if(card.key==='switchboard')action('Contact the band',()=>location.assign('contact.html'));
- if(liveReferences.has(card.key)){
-  const index=photos.findIndex(photo=>photo.num===liveReferences.get(card.key));
-  if(index>=0)action('See live photo',()=>openViewer(photos,index));
+ if(card.key!==undefined){
+  const index=photos.findIndex(photo=>photo.illustration===card.key);
+  if(index>=0)action(photos[index].show==='portrait'?'See original photo':'See live photo',()=>openViewer(photos,index));
  }
- if(card.num){
-  for(const [key,num] of liveReferences)if(num===card.num)action('See illustration',()=>openArt(key));
- }
+ if(card.illustration!==undefined)action('See illustration',()=>openArt(card.illustration));
  if(card.key==='street'||card.key==='dan')action('Watch Frosty Dan',()=>loadMedia(1));
  if(card.key==='klamidia')action('Explore the map',()=>openMap({currentTarget:null}));
  if(card.key==='love-song')action('Watch Love Song',()=>loadMedia(6));
@@ -344,19 +342,20 @@ function gallery(set,expanded=false){
  const photo=set==='photos';
  const collection=photo?photos:allArt;
  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===set));
- $('#album-caption').textContent=photo?'Live performances and the closing shot from Take On Me':'Tour portraits, song illustrations and EP artwork';
+ $('#album-caption').textContent=photo?'Tour portrait, live shows and Take On Me':'Tour portraits, song illustrations and EP artwork';
  prints.replaceChildren();
  for(const [i,card] of collection.entries()){
-  if(!expanded && i===6)break;
+  if(!photo && !expanded && i===6)break;
   const b=tag('button',{className:'print '+(photo?'framed '+card.format:'art')});
   if(card.motif)b.dataset.motif=card.motif;
-  b.setAttribute('aria-label','Enlarge '+(photo?card.alt:card.title||card.alt));
+  b.setAttribute('aria-label','Enlarge '+(photo?card.title+'. '+card.alt:card.title||card.alt));
   b.style.setProperty('--tilt',[-2,1.55,-1.2,1.5,-1.4,2][i%6]+'deg');
   const image=tag('img',{src:card.src,alt:card.alt,loading:'lazy'});
   if(card.side)image.style.objectPosition=card.side;
   if(!photo&&!card.side&&card.key!=='night-phone')image.style.aspectRatio='auto';
   b.append(image);b.onclick=()=>openViewer(collection,i);prints.append(b)
  }
+ more.parentElement.hidden=photo || collection.length<=6;
  more.textContent=expanded?'Show fewer':'View all '+collection.length+(photo?' photos':' illustrations');
  more.onclick=()=>{gallery(set,!expanded);if(expanded)visit('gallery',false)};
 }
