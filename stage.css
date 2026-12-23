@@ -83,7 +83,7 @@ h1 img{width:100%}
 /* Night over Klamidia */
 .stage{background:#1e1217}.house{background:#1e1217 url(art/grain.svg);background-blend-mode:multiply}
 .backdrop{height:min(93%,61vw);top:3%;bottom:auto;mask-image:linear-gradient(black 0%,black 89%,transparent 100%);transform:translateY(var(--scrollstage,0))}
-.backdrop img{width:100%;height:100%;object-fit:fill;animation:focus-in 1.45s var(--ease) both}
+.backdrop img{width:100%;height:100%;object-fit:cover;animation:focus-in 1.45s var(--ease) both}
 @media(min-width:760px) and (max-aspect-ratio: 3/2){.backdrop{height:65vw;top:48%;transform:translateY(calc(-50% + var(--scrollstage,0px)));mask-image:linear-gradient(transparent,black 7%,black 89%,transparent)}}
 @media(min-width:760px) and (max-aspect-ratio: 11/10){.backdrop{height:84%;top:47%}.backdrop img{object-fit:cover}h1{width:69%;top:10%}}
 @media(min-aspect-ratio: 2/1){.backdrop img{object-fit:cover;object-position:center 48%;max-width:186vh;margin:auto;mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}}
@@ -244,7 +244,7 @@ dialog::backdrop{background:#10090c}.dismiss{position:fixed;right:max(20px,3vw);
 body{font-size:1.0625rem}.scene{padding-block:4.2rem}h2{font-size:clamp(3.5rem,12.4vw,5rem)}
 #mast:not(.compact){padding-inline:6%;height:11%;min-height:74px;align-items:center}#mast.compact{padding-inline:var(--space)}.compact #eye svg{width:42px}
 .label,#eye{font-size:.75rem;letter-spacing:.13em}.bars{height:22px;gap:3px}.bars i{width:2px}#eye svg{width:52px}
-.stage{min-height:540px}.backdrop{top:0;height:100%;mask-image:none}.backdrop img{object-fit:fill}.aura{background:none}
+.stage{min-height:540px}.backdrop{top:0;height:100%;mask-image:none}.aura{background:none}
 h1{width:90%;top:13.5%}.invitation{bottom:3%;gap:1.3vh;width:100%}.ticket{width:clamp(238px,64vw,325px)}.ticket span{font-size:clamp(1.48rem,6vw,2.1rem)}
 .quick{gap:clamp(.7rem,3.4vw,1.35rem)}.quick a{font-size:clamp(.75rem,3.2vw,.875rem);letter-spacing:.105em}.quick i{width:4px;height:4px}
 .music-grid,.screening,.theatre,.duo,.contact{display:flex;flex-direction:column;align-items:stretch;gap:2rem}
@@ -702,11 +702,25 @@ html.still .street[data-look="disco"] .spark{opacity:1}
  .backdrop{height:90%;top:1%}.backdrop img{object-fit:cover;object-position:center 48%}
  .aura{background:linear-gradient(transparent 65%,#1e1217 93%)}
 }
-@media(max-height:560px) and (orientation:landscape) and (max-width:759px){
- .backdrop img{object-fit:cover;object-position:center 46%;mask-image:linear-gradient(transparent,black 15%,black 73%,transparent 98%)}
- .backdrop{background:url(art/night.webp) center 49% / contain no-repeat}
- .backdrop img{display:none}
-}
 @media(max-width:759px) and (orientation:portrait){
  .stage{height:100svh;min-height:min(510px,100svh);max-height:none}
+}
+/* Keep the original aspect ratio and align the interactive areas with the art. */
+@media (max-width:759px) and (orientation:portrait){
+ .backdrop,.secrets,.magic{
+  inset:50% auto auto 50%;width:min(100vw,51svh);height:auto;aspect-ratio:862/1825;
+  transform:translate(-50%,calc(-50% + var(--scrollstage,0px)));
+ }
+ .backdrop{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+ .backdrop img{object-fit:contain;mask-image:none}
+ .stage{background:#1c1114}
+ h1{width:min(90%,48svh);top:11%}
+}
+@media (max-width:759px) and (orientation:landscape){
+ .stage{height:100svh;min-height:290px}
+ .backdrop{height:90%;top:1%}
+ .backdrop img{object-fit:contain;mask-image:none}
+}
+@media (min-width:760px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:2/1){
+ .backdrop,.magic,.secrets{width:min(100%,165svh);height:auto;aspect-ratio:1672/941;inset:49% auto auto 50%;transform:translate(-50%,calc(-50% + var(--scrollstage,0px)))}
 }
