@@ -30,8 +30,8 @@ for(const a of document.querySelectorAll('#map nav a,.hot[href]')){
 
 // Keep send disabled until a dedicated form exists and release is approved.
 const account='21547921';
-const formId='';
-const approved=false;
+const formId='eb58c1c1-1a8b-4d9f-8f7c-d9cd8ac691d3';
+const approved=true;
 const enabled=approved && location.protocol==='https:' && ['badfather.com.au','www.badfather.com.au'].includes(location.hostname) && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(formId);
 const enquiry=$('#enquiry');
 if(enquiry && !enabled){
@@ -56,13 +56,15 @@ if(enquiry && !enabled){
   }
   if(!enquiry.reportValidity())return;
   const fields=controls.map(el=>({objectTypeId:'0-1',name:el.name,value:el.value.trim()}));
+  // Keep the published form's own hidden classification. No phone number is requested.
+  fields.push({objectTypeId:'0-1',name:'conversion_type',value:'Contact form on website'});
   const context={pageUri:location.origin+location.pathname,pageName:document.title};
   send.disabled=true;send.textContent='Sending…';enquiry.setAttribute('aria-busy','true');
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),15000);
   try{
    const result=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+account+'/'+formId,{
-    method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'strict-origin',
     body:JSON.stringify({fields,context}),signal:controller.signal
    });
    if(!result.ok){
@@ -71,7 +73,8 @@ if(enquiry && !enabled){
    }
    document.dispatchEvent(new Event("enquiry:accepted"));
    enquiry.reset();
-   location.replace('thank-you.html#received');
+   // HubSpot may return a redirect for another site. Always use this band's receipt.
+   location.replace('https://badfather.com.au/thank-you.html#received');
   }catch{
    alert.textContent='We couldn’t confirm delivery. Your message is still here. Check your connection before trying again.';
   }finally{
@@ -81,5 +84,8 @@ if(enquiry && !enabled){
  enquiry.querySelector('fieldset').disabled=false;
 }else if(enabled && document.body.classList.contains("thank-you-page")){
  $('#receipt-note').hidden=true;
- if(location.hash==='#received')$('#received').textContent='We’ve received your message. Thanks for getting in touch.';
+ if(location.hash==='#received'){
+  $('#received').textContent='Your message has been sent to The Bad Father.';
+  try{history.replaceState(null,'',location.pathname)}catch{}
+ }
 }
