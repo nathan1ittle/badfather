@@ -360,7 +360,7 @@ function gallery(set,expanded=false){
  more.onclick=()=>{gallery(set,!expanded);if(expanded)visit('gallery',false)};
 }
 $$('[data-set]').forEach(b=>b.onclick=()=>{gallery(b.dataset.set);turn(prints,[{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}])});
-gallery('drawings');
+gallery('photos');
 $('#taspride').onclick=()=>openViewer(tasPhotos,0);
 $('#feast-photos').onclick=()=>openViewer(feastPhotos,0);
 $('[data-year]').textContent=new Date().getFullYear();
