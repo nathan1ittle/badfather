@@ -104,7 +104,7 @@ const audio=new Audio();audio.preload='none';
 const deck=$('#deck'),playPause=$('#playpause'),position=$('#time'),cover=$('#cover');
 let current=1,loaded=-1,side='drawn';
 function setCover(src,alt,crop){
- $('#record').classList.toggle('framed',side==='original');
+ $('#record').setAttribute('aria-label',side==='original'?'Show illustrated Demonstration cover':'Show original Demonstration cover');
  if(cover.getAttribute('src')!==src||cover.style.objectPosition!==crop)turn(cover,[{opacity:.3,transform:'translateX(6%) rotateY(-20deg)'},{opacity:1,transform:'none'}],370);
  cover.src=src;cover.alt=alt;cover.style.objectPosition=crop||'center'
 }
@@ -112,13 +112,13 @@ function choose(i){
  current=(i+songs.length)%songs.length;
  let song=songs[current];
  side='song';setCover(art(song.plate),song.alt,song.side);
- $('#original').textContent='See original cover';$('#watchtrack span').textContent='Watch '+(current===2?'the video':song.title);
+ $('#original').textContent='Show photo';$('#watchtrack span').textContent=current===2?'Watch video':current===4?'Watch live version':'Watch '+song.title;
  $('#watchtrack').setAttribute('aria-label','Watch '+song.title);
  setButtons()
 }
-$('#original').onclick=()=>{
- if(side==='original'){side='drawn';setCover(art(6),'Demonstration, illustrated sleeve','center');$('#original').textContent='See original cover'}
- else {side='original';setCover(img('art/demonstration.jpg'),'Demonstration, original EP cover','center');$('#original').textContent='See illustration'}
+$('#record').onclick=$('#original').onclick=()=>{
+ if(side==='original'){side='drawn';setCover(art(6),'Demonstration, illustrated sleeve','center');$('#original').textContent='Show photo'}
+ else {side='original';setCover(img('art/demonstration.jpg'),'Demonstration, original EP cover','center');$('#original').textContent='Show drawing'}
  setButtons()
 };
 function setButtons(){
@@ -166,7 +166,7 @@ $('#listen').onclick=()=>toggleSong(current);
 playPause.onclick=()=>toggleSong(current);
 $('#stop').onclick=()=>{stopAudio();(mast.classList.contains('compact')?eye:$('#listen')).focus({preventScroll:true})};
 $('#back').onclick=()=>startSong(current-1);$('#forward').onclick=()=>startSong(current+1);
-audio.onplay=()=>{$('#apple-link').textContent='Preview · Apple Music';setButtons()};
+audio.onplay=()=>{$('#apple-link').textContent='Open in Apple Music';setButtons()};
 audio.onpause=audio.onended=setButtons;
 audio.ontimeupdate=()=>{
  if(!isFinite(audio.duration))return;
@@ -260,39 +260,60 @@ showReel('All');
 // The archive
 const drawings=illustrated.map(([k,title,alt,side])=>({key:k,src:art(k),title,alt,side}));
 const tallPrints=new Set(['0156','0163','0176','0178']);
-const photos=frames.map(([num,alt])=>({format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num],src:art('TPF_'+num),title:'TasPride, Hobart',alt:'6 November 2009. '+alt}));
+const photos=frames.map(([num,alt])=>({num,format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num],src:art('TPF_'+num),title:'TasPride, Hobart',alt:'6 November 2009. '+alt}));
 const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
-const allArt=[...drawings,...songbook];
+// Follow the EP cover with all six sleeves in track order.
+const allArt=drawings.flatMap(card=>card.key===6?[card,...songbook]:[card]);
+const liveReferences=new Map([['night','0152'],['night-phone','0176'],[7,'0186']]);
+function openArt(key){
+ const index=allArt.findIndex(card=>card.key!==undefined&&String(card.key)===String(key));
+ if(index>=0)openViewer(allArt,index);
+}
 const prints=$('#prints'),more=$('#allprints');
-let collection=allArt,experience=allArt,frame=0;
-function changeFrame(j){
+let experience=allArt,frame=0;
+function changeFrame(j,showPhoto=false){
  frame=(j+experience.length)%experience.length;
- const card=experience[frame],full=$('#full'),mount=$('#mount');
+ const entry=experience[frame],full=$('#full'),mount=$('#mount');
+ const album=entry.key===6;
+ const card=album && showPhoto?original:entry;
+ const swap=()=>changeFrame(frame,!showPhoto);
+ let toggle=mount.querySelector('button');
+ if(album){
+  if(!toggle){
+   toggle=tag('button',{type:'button',className:'album-swap'});
+   full.replaceWith(toggle);toggle.append(full);
+  }
+  toggle.setAttribute('aria-label',showPhoto?'Show illustrated Demonstration cover':'Show original Demonstration cover');
+  toggle.onclick=swap;
+ }else if(toggle)toggle.replaceWith(full);
  mount.className=card.format?'framed '+card.format:'';
  if(card.motif)mount.dataset.motif=card.motif;else delete mount.dataset.motif;
  if(card.format)mount.dataset.format=card.format;else delete mount.dataset.format;
  full.src=card.src;full.alt=card.alt;full.classList.toggle('square',!!card.side);full.style.objectPosition=card.side||'center';
- $('#caption').replaceChildren(tag('strong',{textContent:card.title}),tag('span',{textContent:card.line||card.alt}));
+ $('#caption').replaceChildren();
+ if(card.title)$('#caption').append(tag('strong',{textContent:card.title}));
+ $('#caption').append(tag('span',{textContent:card.line||card.alt}));
  let actions=tag('div');
  function action(label,handler){
   let b=tag('button',{textContent:label,className:'textlink'});b.onclick=handler;actions.append(b)
  }
  if(card.song!==undefined){
-  action('Listen',()=>{viewer.close();startSong(card.song)});
-  action('Watch video',()=>loadMedia(card.song))
+  action('Play preview',()=>{viewer.close();startSong(card.song)});
+  action(card.song===4?'Watch live performance':'Watch video',()=>loadMedia(card.song))
  }
  if(card.key==='switchboard')action('Contact the band',()=>location.assign('contact.html'));
- if(card.key==='night')action('See live photo',()=>openViewer(photos,0));
- if(card.key==='night-phone')action('See live photo',()=>openViewer(photos,6));
- if(card===photos[0]||card===photos[6])action('See illustration',()=>openViewer(allArt,allArt.findIndex(a=>a.key===(card===photos[0]?'night':'night-phone'))));
+ if(liveReferences.has(card.key)){
+  const index=photos.findIndex(photo=>photo.num===liveReferences.get(card.key));
+  if(index>=0)action('See live photo',()=>openViewer(photos,index));
+ }
+ if(card.num){
+  for(const [key,num] of liveReferences)if(num===card.num)action('See illustration',()=>openArt(key));
+ }
  if(card.key==='street'||card.key==='dan')action('Watch Frosty Dan',()=>loadMedia(1));
  if(card.key==='klamidia')action('Explore the map',()=>openMap({currentTarget:null}));
- if(card.key===7)action('See original photo',()=>openViewer(photos,9));
- if(card===photos[9])action('See illustration',()=>openViewer(allArt,2));
+ if(card.key==='love-song')action('Watch Love Song',()=>loadMedia(6));
  if(card.key===10)action('Watch the short',()=>loadMedia(11));
- if(card.key===9)action('Watch the video',()=>loadMedia(0));
- if(card.key===6)action('Original cover',()=>openViewer([original],0));
- if(card===original)action('See illustration',()=>openViewer(allArt,1));
+ if(album)action(showPhoto?'See illustration':'Original cover',swap);
  $('#caption').append(actions);
  $('.viewnav').hidden=experience.length<2;
  $('#count').textContent=pad(frame+1)+' / '+pad(experience.length);
@@ -302,10 +323,9 @@ function openViewer(choices,j){
  experience=choices;changeFrame(j);modal(viewer);
  if(viewer.contains(document.activeElement)===false)viewer.querySelector('.dismiss').focus();
 }
-const original={format:'sleeve',title:'Demonstration',src:img('art/demonstration.jpg'),alt:'The original EP sleeve, 2011.'};
-$('#record').onclick=()=>side==='song'?openViewer(songbook,current):side==='original'?openViewer([original],0):openViewer(allArt,1);
+const original={title:'Demonstration',src:img('art/demonstration.jpg'),alt:'The original EP sleeve, 2011.'};
 $('#openbook').onclick=()=>openViewer(songbook,side==='song'?current:0);
-$$('[data-art]').forEach(b=>b.onclick=()=>openViewer(allArt,allArt.findIndex(r=>String(r.key)===b.dataset.art)));
+$$('[data-art]').forEach(b=>b.onclick=()=>openArt(b.dataset.art));
 $('#prevPhoto').onclick=()=>changeFrame(frame-1);$('#nextPhoto').onclick=()=>changeFrame(frame+1);
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')changeFrame(frame-1);if(e.key==='ArrowRight')changeFrame(frame+1)};
 let startTouch=null;
@@ -313,22 +333,20 @@ viewer.ontouchstart=e=>{startTouch=e.touches.length===1?e.touches[0]:null};
 viewer.ontouchend=e=>{if(!startTouch)return;const end=e.changedTouches[0],dx=startTouch.clientX-end.clientX,dy=startTouch.clientY-end.clientY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)changeFrame(frame+Math.sign(dx));startTouch=null};
 function gallery(set,expanded=false){
  const photo=set==='photos';
- collection=photo?photos:allArt;
- const order=photo?[0,9,8,6,7,1,3,4,5,10,2,11]:collection.map((_,i)=>i);
- const sequence=order.map(i=>collection[i]);
+ const collection=photo?photos:allArt;
  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===set));
- $('#album-caption').textContent=photo?'TasPride · Brisbane Hotel, Hobart · 6 November 2009':'Illustrated record sleeves, song scenes and tour portraits';
+ $('#album-caption').textContent=photo?'TasPride · Brisbane Hotel, Hobart · 6 November 2009':'Tour portraits, song illustrations and EP artwork';
  prints.replaceChildren();
- for(const [position,i] of order.entries()){
-  if(!expanded && position===6)break;
-  const card=collection[i],b=tag('button',{className:'print '+(photo?'framed '+card.format:'art')});
+ for(const [i,card] of collection.entries()){
+  if(!expanded && i===6)break;
+  const b=tag('button',{className:'print '+(photo?'framed '+card.format:'art')});
   if(card.motif)b.dataset.motif=card.motif;
-  b.setAttribute('aria-label','Enlarge '+(photo?card.alt:card.title));
+  b.setAttribute('aria-label','Enlarge '+(photo?card.alt:card.title||card.alt));
   b.style.setProperty('--tilt',[-2,1.55,-1.2,1.5,-1.4,2][i%6]+'deg');
   const image=tag('img',{src:card.src,alt:card.alt,loading:'lazy'});
   if(card.side)image.style.objectPosition=card.side;
   if(!photo&&!card.side&&card.key!=='night-phone')image.style.aspectRatio='auto';
-  b.append(image);b.onclick=()=>openViewer(sequence,position);prints.append(b)
+  b.append(image);b.onclick=()=>openViewer(collection,i);prints.append(b)
  }
  more.textContent=expanded?'Show fewer':'View all '+collection.length+(photo?' live photos':' illustrations');
  more.onclick=()=>{gallery(set,!expanded);if(expanded)visit('gallery',false)};
@@ -351,7 +369,7 @@ $('#costumes').onclick=()=>{
  face.classList.toggle('dress',!!look);
  face.alt=['Amy with her cigarette holder. Nathan with an upright keyboard.','X and Y with their red scarves.','X and Y as bikers in black leather.','X and Y in royal dress.'][look];
  $('#role').textContent=roles[look];
- $('#portrait-button').onclick=()=>openViewer(allArt,look?6:0);
+ $('#portrait-button').onclick=()=>openArt(look?2:8);
  turn(face,[{transform:'translateY(45%)',opacity:0},{transform:'translateY(-3%)',opacity:1,offset:.76},{transform:'none'}],475)
 };
 

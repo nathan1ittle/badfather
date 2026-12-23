@@ -7,7 +7,7 @@ const songs = [
     "plate": "take-on-me",
     "side": "center",
     "alt": "Nathan kicks and Amy lifts a knee beneath a disco ball, flanked by two bronze cat statues.",
-    "line": "The Bad Father cover a-ha’s Take On Me."
+    "line": "Amy and Nathan dance beneath a disco ball in their cover of a-ha’s song."
   },
   {
     "title": "Frosty Dan",
@@ -133,60 +133,60 @@ const films = [
   },
   {
     "id": "W9CGoNLiZJM",
-    "title": "Frosty Dan  /  Euroklapp Mix",
+    "title": "Frosty Dan (Euroklapp Mix)",
     "duration": "3:47",
     "year": "2011",
     "group": "Songs"
   },
   {
     "id": "d4Za8hsdIZg",
-    "title": "A message from Daddy",
+    "title": "A Message from Daddy",
     "duration": "0:44",
     "year": "2009",
     "group": "Shorts"
   },
   {
     "id": "MNiO_2MVk4A",
-    "title": "Take On Me  /  Spicks and Specks",
+    "title": "Take On Me on Spicks and Specks",
     "duration": "2:38",
     "year": "2010",
     "group": "Live"
   }
 ];
 
+// The live photos follow the camera sequence, ending outside the venue.
 const frames=[
- ['0152','X and Y sing at TasPride under red lights in matching scarves.'],
- ['0156','A side view of the two performers at the keyboard.'],
- ['0163','A microphone, a stool and an arched back.'],
- ['0165','A bent knee and raised microphone, with the keyboard behind.'],
- ['0166','The next pose on the stool, arm curving overhead.'],
- ['0167','Glittering sunglasses in profile under a red stage light.'],
- ['0176','Amy sings into the microphone. Nathan’s white hair catches the light behind her.'],
- ['0178','Both singers at the front of the stage, one leaning into the audience.'],
- ['0179','A projected ice cream looms over the singers on a peppermint spiral.'],
- ['0186','Sequins and a grass skirt against a mountain projection.'],
- ['0194','A white wig and metallic fringe in front of projected flames.'],
- ['0197','The illuminated Brisbane Hotel sign above the entrance on Liverpool Street.']
+ ['0152','Amy and Nathan sing under red lights at the Brisbane Hotel.'],
+ ['0156','Nathan plays the keyboard alongside Amy.'],
+ ['0163','Amy leans back on a stool as she sings.'],
+ ['0165','Amy raises the microphone while Nathan plays behind her.'],
+ ['0166','Amy reaches over her head, still balanced on the stool.'],
+ ['0167','The stage lights catch Amy’s glasses.'],
+ ['0176','Amy sings with Nathan just behind her.'],
+ ['0178','Amy leans towards the audience at the front of the stage.'],
+ ['0179','A giant ice-cream cone lights up the screen behind the duo.'],
+ ['0186','Amy in sequins and Nathan in a grass skirt perform against a mountain backdrop.'],
+ ['0194','Nathan dances in a grass skirt in front of a wall of projected flames.'],
+ ['0197','The Brisbane Hotel sign on Liverpool Street in Hobart.']
 ];
 const illustrated=[
- [8,"The Correction Tour","The Correction Tour portrait of Amy with a cigarette holder and Nathan with a keyboard."],
- [6,"Demonstration","An illustrated version of The Bad Father’s 2011 EP cover."],
- [7,"TasPride","X and Y on stage at the Brisbane Hotel in Hobart on 6 November 2009."],
- [9,"Take On Me","An illustrated sleeve inspired by The Bad Father’s cover of a-ha’s Take On Me."],
- [10,"A message from Daddy","A drawing based on the band’s short film of the same name."],
- [1,"X and Y","X and Y wave beneath a floating ice cream."],
- [2,"The complete cast","X and Y in their stage outfits, biker leathers and royal costumes."],
- ["night","Klamidia by night","X and Y sing above Klamidia, their fictional European home."],
- ["klamidia","The village","A map of Klamidia with a record shop, cinema and theatre."],
- ["street","Frosty Dan’s route","The ice-cream van’s route through the suburbs of Klamidia."],
- ["night-phone","X and Y, close up","The Bad Father at the microphone, inspired by TasPride in Hobart."],
- ["dan","Frosty Dan’s van","Frosty Dan at the window of his red and white ice-cream van."],
- ["switchboard","Contact","X and Y on two red receivers connected by a heart-shaped cord."],
+ [8,"Tour portrait","Amy with her cigarette holder and Nathan with his keyboard."],
  ["tour-stage","The Correction Tour","Amy sings and Nathan plays the keyboard under red velvet curtains."],
- ["correct","Correct","Amy and Nathan perform their song ‘Correct’ in front of a game show clock at Feast Festival in 2008."],
- ["love-song","Love Song","Four surveillance cameras follow Amy through the lounge, kitchen, bathroom and bedroom in the Love Song projections."],
- ["monkey-dance","Monkey Dance","Amy sings as Nathan and two dancers in pink join her in a high-knee aerobics routine at Feast Festival in 2007."],
- [3,"Take On Me · Eye test","Nathan wears trial lenses while Amy holds up a small round lens.","left"]
+ ["monkey-dance","Monkey Dance","Amy leads the aerobics routine at Adelaide’s Feast Festival in 2007."],
+ ["correct","Correct","Amy and Nathan perform ‘Correct’ against the game show clock at Feast Festival in 2008."],
+ ["love-song","Love Song","Four surveillance cameras follow Amy through the lounge, kitchen, bathroom and bedroom."],
+ [6,"Demonstration","The illustrated cover of The Bad Father’s debut EP."],
+ ["optometrist","","Amy holds a lens up to Nathan’s trial glasses."],
+ [10,"A Message from Daddy","Amy and Nathan in the lounge room in their 2009 short film."],
+ [7,"TasPride","Amy and Nathan at the Brisbane Hotel in Hobart on 6 November 2009."],
+ [1,"X and Y","X and Y wave beneath a floating ice cream."],
+ [2,"Costume changes","X and Y in their stage outfits, biker leathers and royal costumes."],
+ ["night","Klamidia by night","X and Y sing above their fictional homeland."],
+ ["night-phone","At the microphone","A closer view of X and Y, inspired by TasPride in Hobart."],
+ ["klamidia","The village","The record shop, cinema and theatre in Klamidia."],
+ ["street","Frosty Dan’s route","The ice-cream van’s route through Klamidia."],
+ ["dan","Frosty Dan’s van","Frosty Dan at the window of his red and white ice-cream van."],
+ ["switchboard","Contact","X and Y on two red phones connected by a heart-shaped cord."]
 ];
 const filmNotes=[
   "The Bad Father’s music video for their cover of a-ha’s Take On Me.",
@@ -200,7 +200,7 @@ const filmNotes=[
   "The Bad Father perform Teller Machine on The Correction Tour at the 2010 Melbourne International Comedy Festival.",
   "The Bad Father perform Mega live at Feast Festival in Adelaide.",
   "The Euroklapp remix of Frosty Dan has its own video. Same ice-cream van.",
-  "A 44-second short film from The Bad Father, recorded in the lounge room.",
+  "A short film shot in the lounge room.",
   "Amy Bodossian and Nathan Little perform a-ha’s Take On Me live on the ABC music quiz Spicks and Specks."
 ];
 

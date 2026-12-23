@@ -1,5 +1,16 @@
 'use strict';
 const $=s=>document.querySelector(s);
+const albumSwap=$('#album-swap');
+if(albumSwap){
+ const image=albumSwap.querySelector('img');
+ const drawing=image.getAttribute('src'),alt=image.alt;
+ albumSwap.onclick=()=>{
+  const photo=image.getAttribute('src')===drawing;
+  image.src=photo?'art/demonstration.jpg':drawing;
+  image.alt=photo?'Original Demonstration cover by The Bad Father.':alt;
+  albumSwap.setAttribute('aria-label',photo?'Show illustrated Demonstration cover':'Show original Demonstration cover');
+ };
+}
 const eye=$('#eye'),map=$('#map'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function setMotion(paused){
  document.documentElement.classList.toggle('still',paused);

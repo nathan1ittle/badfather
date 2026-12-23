@@ -49,6 +49,8 @@
 .post .lost-art:hover{rotate:4deg}.lost-art{transition:rotate .46s var(--ease)}
 .post .lost-art+.message h1{font-size:clamp(6rem,13vw,13rem);line-height:.91}
 .lost-art+.message .bio-actions{margin-top:2.1rem}
+.demonstration-page .postmark figure{outline:none}
+#album-swap{display:block;width:100%}
 .post.demonstration-page h1{font-size:clamp(2.65rem,5.65vw,5.95rem)}
 .demonstration-page #platforms{display:flex;column-gap:1.4rem}
 .track-notes{margin:1.6rem 0;list-style:decimal-leading-zero inside;color:var(--rouge)}
@@ -75,7 +77,7 @@
  background:var(--black);
  border:solid transparent;
  border-width:6.15cqi 5.15cqi 6.6cqi;
- border-image:var(--mount) var(--slices) / 1 stretch round;
+ border-image:var(--mount,url(art/album-frame.webp)) var(--slices,125 104 132 104) / 1 stretch round;
 }
 .watch-window iframe{display:block;aspect-ratio:16/9;width:100%;height:auto;min-height:200px;border:0;background:var(--black)}
 .watch-window iframe:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
