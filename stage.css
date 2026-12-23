@@ -115,10 +115,10 @@ h1{width:min(52%,90vh,1080px);top:4.7%}
 .filters button[aria-pressed=true],.filters button:hover{color:var(--gold);opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .reel{display:grid;grid-auto-columns:calc((100% - 88px)/5);grid-auto-flow:column;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#dcab89 #35191c;padding:10px 0 26px}
 .reel button{text-align:left;display:flex;flex-direction:column;gap:.65rem;scroll-snap-align:start;min-width:0}
-.reel button:focus-visible{outline-offset:-1px}.reel button span{position:relative;overflow:hidden;aspect-ratio:16/9;width:100%}
+.reel button:focus-visible{outline-offset:-1px}.reel button span{position:relative;aspect-ratio:640/420;width:100%}
 .reel img{object-fit:cover;width:100%;height:100%;transition:.5s var(--ease);opacity:.84}
-.reel button[aria-pressed=true]{color:var(--gold)}.reel button[aria-pressed=true] span{outline:3px solid var(--gold);outline-offset:-3px}
-.reel button:hover img{transform:scale(1.05);opacity:1}.reel strong{font:700 clamp(1.35rem,1.7vw,1.75rem)/1.05 var(--serif);letter-spacing:-.015em}
+.reel button[aria-current=true]{color:var(--gold)}.reel button[aria-current=true] span{outline:2px solid var(--gold);outline-offset:3px}
+.reel button:hover img{opacity:1}.reel strong{font:700 clamp(1.35rem,1.7vw,1.75rem)/1.05 var(--serif);letter-spacing:-.015em}
 .reel time{position:absolute;right:6px;bottom:6px;color:var(--ivory);font-size:.813rem;background:var(--black);padding:2px 5px}
 .theatre,.duo,.contact{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .theatre h2,.duo h2{color:var(--rouge)}
@@ -130,6 +130,7 @@ summary:after{content:'+';color:var(--rouge);margin-left:.8rem;font:1.5rem var(-
 details p{font-size:1.025rem} details{padding-bottom:0}details[open]{padding-bottom:1rem} details .textlink{margin-top:.25rem}summary:hover{color:var(--rouge)}
 .poster{background:#fbe0b3;position:relative;rotate:2deg;text-align:center;padding:1.2rem 1.2rem 1.9rem;box-shadow:0 19px 35px -16px #441f1d6e;outline:1.5px solid var(--rouge);outline-offset:-10px;transition:rotate .45s var(--ease)}
 .poster:before{content:'THE BAD FATHER';font:bold .9rem var(--ui);letter-spacing:.26em;color:var(--rouge);display:block;padding:.7rem 0 1.1rem}
+.poster img{width:100%;height:auto}
 .poster button:first-child,.couple button{display:block;width:100%;cursor:zoom-in}
 .poster .below{font-size:clamp(2.7rem,4.75vw,5rem);line-height:1;margin:.65rem 0;font-style:italic;color:var(--rouge)}
 .poster p{max-width:32ch;margin:0 auto .25rem;font:700 1.36rem/1.16 var(--serif)}
@@ -180,7 +181,8 @@ dialog::backdrop{background:#10090c}.dismiss{position:fixed;right:max(20px,3vw);
 
 .street{height:clamp(205px,30vw,620px);margin-top:2.5rem}
 .skyline{background:url(art/street.webp) center bottom / 100% 100% no-repeat;left:0;bottom:0;height:100%;width:100%;mask-image:linear-gradient(transparent 1%,black 22%)}
-.television{position:relative;width:100%;aspect-ratio:1672/941;background:url(art/television.webp) center/contain no-repeat;filter:drop-shadow(0 15px 12px #0005)}
+.television{position:relative;width:100%;aspect-ratio:1672/941;}
+.television .cabinet{display:block;width:100%;height:auto}
 #projector{position:absolute;left:5.35%;top:20.95%;width:78.38%;height:61.96%;border-radius:4% / 9%;overflow:hidden;background:#0b060a}
 #projector:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 32px #10090eaa;background:repeating-linear-gradient(transparent 0 3px,#13060d1a 3px 4px);pointer-events:none}
 #projector img{object-position:center 38%}
@@ -394,7 +396,7 @@ html.still .backdrop{--scrollstage:0!important}
  border-image-repeat:stretch round;
 }
 #prints .print.framed,#mount.framed{box-shadow:0 18px 25px -11px #08030dd6}
-#prints .print.framed img,#mount.framed #full,.record.framed img,.reel .framed img{
+#prints .print.framed img,#mount.framed #full,.record.framed img{
  box-shadow:none;border:0;padding:8.08% 6.72% 8.54%;background:#11090c;
 }
 #prints .print.framed img,#mount.framed #full{
@@ -406,10 +408,8 @@ html.still .backdrop{--scrollstage:0!important}
 #mount.framed.portrait{--aspect:.681}
 #mount.framed.sleeve{--aspect:.969}
 .record.framed img{object-fit:contain}
-.reel button span.framed{aspect-ratio:1.53}
-.reel button[aria-pressed=true] span.framed{outline:2px solid var(--gold);outline-offset:3px}
-.reel button[aria-pressed=true] img{opacity:1}
-.reel button time{right:8%;bottom:16%;z-index:1}
+.reel button[aria-current=true] img{opacity:1}
+.reel button time{right:10%;bottom:23%}
 @media(max-width:759px){
  #mount.framed{--maxH:max(105px,100dvh - 310px);--maxW:92vw}
  #prints .print.framed.portrait{width:91%}

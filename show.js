@@ -224,9 +224,9 @@ function tune(i,scroll=false){
  $('#watch-page').hidden=!link;
  if(link)$('#watch-page').href=link.href;
  screen.querySelector('img').src=shot(i);screen.setAttribute('aria-label','Play '+f.title);
- $$('#reel button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===i));
+ $$('#reel button').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.id)===i)));
  turn(screen.querySelector('img'),[{filter:'brightness(1.5) grayscale(1)',transform:'scaleY(.06)'},{filter:'brightness(1.1)',transform:'scaleY(1)'},{filter:'none'}],290)
- if(scroll){let item=$('#reel [aria-pressed=true]');if(item)reel.scrollTo({left:item.offsetLeft-reel.offsetLeft,behavior:still?'instant':'smooth'})}
+ if(scroll){let item=$('#reel [aria-current=true]');if(item)reel.scrollTo({left:item.offsetLeft-reel.offsetLeft,behavior:still?'instant':'smooth'})}
 }
 function showReel(group){
  visibleFilms=programme.filter(i=>group==='All'||films[i].group===group);
@@ -234,12 +234,10 @@ function showReel(group){
  visibleFilms.forEach(i=>{
   const f=films[i],b=tag('button');
   b.dataset.id=i;
-  b.innerHTML='<span class="framed" data-motif="'+filmMounts[i]+'"><img src="'+shot(i)+'" alt="" loading="lazy"><time>'+f.duration+'</time></span><strong>'+f.title+'</strong>';
-  b.setAttribute('aria-label','Select '+f.title+' · '+f.year);
-  b.onclick=()=>{
-   if(channel===i){loadMedia(i);return}
-   tune(i);if(screen.getBoundingClientRect().top<80)screen.scrollIntoView({block:'center',behavior:still?'instant':'smooth'})
-  };
+  b.innerHTML='<span><img src="'+img('film/'+f.id+'.webp')+'" alt="" width="640" height="420"><time>'+f.duration+'</time></span><strong>'+f.title+'</strong>';
+  b.setAttribute('aria-label','Play '+f.title+' · '+f.year+' · '+f.duration);
+  b.setAttribute('aria-haspopup','dialog');
+  b.onclick=()=>{if(channel!==i)tune(i);loadMedia(i)};
   reel.append(b)
  });
  reel.scrollLeft=0;tune(visibleFilms[0]);updateReel()

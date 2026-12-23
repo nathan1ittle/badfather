@@ -171,6 +171,7 @@ const frames=[
 const illustrated=[
  [8,"The Correction Tour","The Correction Tour portrait of Amy with a cigarette holder and Nathan with a keyboard."],
  [6,"Demonstration","An illustrated version of The Bad Father’s 2011 EP cover."],
+ [11,"The backing dancers","X and Y perform between two dancers in red wigs and clear plastic masks with make-up painted on the outside."],
  [7,"TasPride","X and Y on stage at the Brisbane Hotel in Hobart on 6 November 2009."],
  [9,"Take On Me","An illustrated sleeve inspired by The Bad Father’s cover of a-ha’s Take On Me."],
  [10,"A message from Daddy","A drawing based on the band’s short film of the same name."],
