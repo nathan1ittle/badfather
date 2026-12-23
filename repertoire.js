@@ -154,15 +154,22 @@ const films = [
   }
 ];
 
-// One photograph per number. Past shows uses subsets of this same selection.
+// Each row features Amy, Nathan and the duo. Keep alternate frames in the show set.
 const photoSelection=[
  ['first-tour','The Correction Tour','Amy with her cigarette holder and Nathan with his keyboard in the original tour portrait.','keys','portrait',8],
+ ['0176','TasPride','Amy at the microphone in silver glasses, with Nathan singing behind her.','lips','tas','night-phone'],
+ ['0187','TasPride','Nathan sings in a grass skirt as Amy raises one hand against the mountain backdrop.','swans','tas',7],
  ['PB220041','Monkey Dance','Amy leads the aerobics routine with Nathan and two dancers in pink.','ribbon','feast','monkey-dance'],
- ['take-floor','Take On Me','Nathan and Amy lie between the bronze cats in the closing shot of the video.','television-set'],
- ['0152','Breakdown','Amy and Nathan sing under red lights at the Brisbane Hotel.','eye','tas','night'],
  ['PB220055','Room Service','Amy sits in the shadows as Nathan sings in the spotlight.','service','feast'],
- ['0173','TasPride','Nathan sings at the keyboard as Amy leans back in front of the projected lift doors.','spectacles','tas'],
- ['0186','TasPride','Amy in sequins and Nathan in a grass skirt dance against a mountain backdrop.','eye','tas',7],
+ ['0152','Breakdown','Amy and Nathan sing under red lights at the Brisbane Hotel.','eye','tas','night'],
+ ['0195','TasPride','Nathan sings against a wall of projected flames.','flame','tas'],
+ ['0174','TasPride','Amy leans towards the audience in her sequinned jacket as Nathan plays the keyboard.','spectacles','tas'],
+ ['take-floor','Take On Me','Nathan and Amy lie between the bronze cats in the closing shot of the video.','television-set']
+];
+const tasAlternates=[
+ ['0173','TasPride','Nathan sings at the keyboard as Amy leans back in front of the projected lift doors.','keys','tas'],
+ ['0178','TasPride','Amy bends forward at the front of the stage with Nathan behind her.','checkout','tas'],
+ ['0186','TasPride','Amy in sequins and Nathan in a grass skirt dance against a mountain backdrop.','eye','tas'],
  ['0194','TasPride','Nathan sings in a grass skirt against a wall of projected flames.','flame','tas']
 ];
 const illustrated=[

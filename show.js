@@ -263,19 +263,25 @@ const photoShows={
  feast:'Feast Festival, Adelaide · 22 November 2007',
  tas:'Brisbane Hotel, Hobart · 6 November 2009'
 };
-const photos=photoSelection.map(([num,title,description,motif,show,illustration])=>{
+function makePhoto([num,title,description,motif,show,illustration]){
  const src=show==='tas'?art('TPF_'+num):show?art(num):img('art/'+num+'.jpg');
  const alt=photoShows[show]?photoShows[show]+'. '+description:description;
- return {num,src,title,alt,show,illustration,format:show==='portrait'?'portrait':'landscape',motif};
-});
+ return {num,src,title,alt,show,illustration,format:show==='portrait'||num==='0176'||num==='0178'?'portrait':'landscape',motif};
+}
+const photos=photoSelection.map(makePhoto);
 const feastPhotos=photos.filter(photo=>photo.show==='feast');
-const tasPhotos=photos.filter(photo=>photo.show==='tas');
+const tasPhotos=photos.filter(photo=>photo.show==='tas').concat(tasAlternates.map(makePhoto)).sort((a,b)=>a.num.localeCompare(b.num));
 const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
 // Follow the EP cover with all six sleeves in track order.
-const allArt=drawings.flatMap(card=>card.key===6?[card,...songbook]:[card]);
+// Show only the microphone close-up in the full collection. The other versions keep their direct links.
+const allArt=drawings.filter(card=>card.key!==1 && card.key!=='night').flatMap(card=>card.key===6?[card,...songbook]:[card]);
 function openArt(key){
  const index=allArt.findIndex(card=>card.key!==undefined&&String(card.key)===String(key));
  if(index>=0)openViewer(allArt,index);
+ else {
+  const standalone=drawings.find(card=>String(card.key)===String(key));
+  if(standalone)openViewer([standalone],0);
+ }
 }
 const prints=$('#prints'),more=$('#allprints');
 let experience=allArt,frame=0;
@@ -316,6 +322,7 @@ function changeFrame(j,showPhoto=false){
   if(index>=0)action(photos[index].show==='portrait'?'See original photo':'See live photo',()=>openViewer(photos,index));
  }
  if(card.illustration!==undefined)action('See illustration',()=>openArt(card.illustration));
+ if(card.show==='tas' && experience===photos)action('All TasPride photos',()=>openViewer(tasPhotos,tasPhotos.indexOf(card)));
  if(card.key==='street'||card.key==='dan')action('Watch Frosty Dan',()=>loadMedia(1));
  if(card.key==='klamidia')action('Explore the map',()=>openMap({currentTarget:null}));
  if(card.key==='love-song')action('Watch Love Song',()=>loadMedia(6));
