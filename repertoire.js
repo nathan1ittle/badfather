@@ -37,7 +37,7 @@ const songs = [
     "plate": 4,
     "side": "right",
     "alt": "A bearded man offers a pumpkin to the cashier. A small red heart floats above it.",
-    "line": "A single man falls for the woman at the supermarket checkout. He’s buying a butternut pumpkin."
+    "line": "He goes to the supermarket for a butternut pumpkin and falls for the cashier."
   },
   {
     "title": "Room Service",
@@ -156,24 +156,18 @@ const films = [
 
 // Each row features Amy, Nathan and the duo. Keep alternate frames in the show set.
 const photoSelection=[
- ['first-tour','The Correction Tour','Amy with her cigarette holder and Nathan with his keyboard in the original tour portrait.','keys','portrait',8],
+ ['first-tour','The Correction Tour','Amy poses with her cigarette holder and Nathan with his keyboard for the tour portrait.','keys','portrait',8],
+ ['live-backing-singers','On stage','Amy leans towards the crowd with Nathan and two singers in bright wigs.','swans'],
  ['0176','TasPride','Amy at the microphone in silver glasses, with Nathan singing behind her.','lips','tas','night-phone'],
- ['0187','TasPride','Nathan sings in a grass skirt as Amy raises one hand against the mountain backdrop.','swans','tas',7],
- ['PB220041','Monkey Dance','Amy leads the aerobics routine with Nathan and two dancers in pink.','ribbon','feast','monkey-dance'],
- ['PB220055','Room Service','Amy sits in the shadows as Nathan sings in the spotlight.','service','feast'],
- ['0152','Breakdown','Amy and Nathan sing under red lights at the Brisbane Hotel.','eye','tas','night'],
- ['0195','TasPride','Nathan sings against a wall of projected flames.','flame','tas'],
+ ['live-silver','On stage','Amy turns to Nathan as he sings in a silver jumpsuit.','eye'],
+ ['0165','TasPride','Amy raises one arm from her stool as Nathan sings at the keyboard.','checkout','tas'],
+ ['live-alleykat','On stage, 2009','Nathan at the microphone. Photo by alleykat.','phone'],
  ['0174','TasPride','Amy leans towards the audience in her sequinned jacket as Nathan plays the keyboard.','spectacles','tas'],
- ['take-floor','Take On Me','Nathan and Amy lie between the bronze cats in the closing shot of the video.','television-set']
-];
-const tasAlternates=[
- ['0173','TasPride','Nathan sings at the keyboard as Amy leans back in front of the projected lift doors.','keys','tas'],
- ['0178','TasPride','Amy bends forward at the front of the stage with Nathan behind her.','checkout','tas'],
- ['0186','TasPride','Amy in sequins and Nathan in a grass skirt dance against a mountain backdrop.','eye','tas'],
- ['0194','TasPride','Nathan sings in a grass skirt against a wall of projected flames.','flame','tas']
+ ['PB220041','Monkey Dance','Amy leads the aerobics routine with Nathan and two dancers in pink.','ribbon','feast','monkey-dance'],
+ ['PB220055','Room Service','Amy sits in the shadows as Nathan sings in the spotlight.','service','feast']
 ];
 const illustrated=[
- [8,"Tour portrait","Amy with her cigarette holder and Nathan with his keyboard."],
+ [8,"The Correction Tour","Amy with her cigarette holder and Nathan with his keyboard."],
  ["tour-stage","The Correction Tour","Amy sings and Nathan plays the keyboard under red velvet curtains."],
  ["monkey-dance","Monkey Dance","Amy leads the aerobics routine at Adelaide’s Feast Festival in 2007."],
  ["correct","Correct","Amy and Nathan perform ‘Correct’ against the game show clock at Feast Festival in 2008."],
@@ -192,18 +186,18 @@ const illustrated=[
  ["switchboard","Contact","X and Y on two red phones connected by a heart-shaped cord."]
 ];
 const filmNotes=[
-  "The Bad Father’s music video for their cover of a-ha’s Take On Me.",
-  "An ice-cream van driver sleeps with the single mothers on his route. The Bad Father made it a dance track.",
+  "Amy and Nathan cover a-ha’s hit under a disco ball, flanked by two bronze cats.",
+  "Frosty Dan sells ice cream and sleeps with the single mothers on his route.",
   "A husband heads to the gay beat in his Datsun. His wife stays home and orders cookware over the phone.",
-  "A single man falls for the woman at the supermarket checkout. He’s buying a butternut pumpkin.",
+  "He goes to the supermarket for a butternut pumpkin and falls for the cashier.",
   "Amy Bodossian and Nathan Little perform Room Service live as X and Y.",
   "Daddy tells the story of an estranged father at Christmas.",
-  "In the 2009 video for Love Song, Amy looks straight into the kitchen surveillance camera.",
-  "A clown, a ghost and a banana appear on the screen behind X and Y in this live performance.",
+  "Amy looks straight into the surveillance camera in her kitchen.",
+  "While X and Y perform, a clown, a ghost and a banana appear on the screen behind them.",
   "The Bad Father perform Teller Machine on The Correction Tour at the 2010 Melbourne International Comedy Festival.",
   "The Bad Father perform Mega live at Feast Festival in Adelaide.",
-  "The Euroklapp remix of Frosty Dan has its own video. Same ice-cream van.",
-  "A short film shot in the lounge room.",
+  "Frosty Dan takes the ice-cream van out for another spin in the Euroklapp remix.",
+  "Amy and Nathan deliver a message from the lounge room.",
   "Amy Bodossian and Nathan Little perform a-ha’s Take On Me live on the ABC music quiz Spicks and Specks."
 ];
 

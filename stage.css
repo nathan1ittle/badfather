@@ -62,10 +62,10 @@ h1 img{width:100%}
 #music{padding-bottom:0;overflow:hidden}
 .music-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
 .sleeves{position:relative;width:82%;perspective:1400px;aspect-ratio:1}
-.record{display:block;width:100%;height:100%;background:#100b0c;position:relative;box-shadow:2px 8px 10px #28191c30,0 34px 55px -20px #30101c77;transform:rotate(-3deg);cursor:pointer;overflow:hidden}
+.record{z-index:1;display:block;width:100%;height:100%;background:#100b0c;position:relative;box-shadow:2px 8px 10px #28191c30,0 34px 55px -20px #30101c77;transform:rotate(-3deg);cursor:pointer;overflow:hidden}
 .record img{width:100%;height:100%;object-fit:cover}
 .record:hover{transform:rotate(-1deg) translateY(-6px)}
-.disc{height:96%;aspect-ratio:1;position:absolute;left:24%;top:3%;border-radius:50%;box-shadow:0 3px 13px #28191c77,inset 0 0 0 4px #131212;background:repeating-radial-gradient(#272123 0 1px,#111 1.3px 3px);transition:translate .65s var(--ease)}
+.disc{z-index:0;pointer-events:none;height:96%;aspect-ratio:1;position:absolute;left:24%;top:3%;border-radius:50%;box-shadow:0 3px 13px #28191c77,inset 0 0 0 4px #131212;background:repeating-radial-gradient(#272123 0 1px,#111 1.3px 3px);transition:translate .65s var(--ease)}
 .disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 15deg,transparent 0 12deg,#fff2 24deg,transparent 34deg 60deg)}
 .disc b{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#181416 0 4%,transparent 5%),var(--red);border:2px solid #171113;outline:1px solid #221725;outline-offset:6px}
 .sleeves:hover .disc{translate:6%}.playing .disc{animation:spin 6s linear infinite}
@@ -115,8 +115,8 @@ h1{width:min(52%,90vh,1080px);top:4.7%}
 .filters button[aria-pressed=true],.filters button:hover{color:var(--gold);opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .reel{display:grid;grid-auto-columns:calc((100% - 88px)/5);grid-auto-flow:column;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#dcab89 #35191c;padding:10px 0 26px}
 .reel button{text-align:left;display:flex;flex-direction:column;gap:.65rem;scroll-snap-align:start;min-width:0}
-.reel button:focus-visible{outline-offset:-1px}.reel button span{position:relative;aspect-ratio:640/420;width:100%}
-.reel img{object-fit:cover;width:100%;height:100%;transition:.5s var(--ease);opacity:.84}
+.reel button:focus-visible{outline-offset:-1px}.reel button span{position:relative;aspect-ratio:16/9;width:100%;background:var(--ivory);padding:2%}
+.reel img{object-fit:contain;background:var(--black);width:100%;height:100%;transition:.5s var(--ease);opacity:.84}
 .reel button[aria-current=true]{color:var(--gold)}.reel button[aria-current=true] span{outline:2px solid var(--gold);outline-offset:3px}
 .reel button:hover img{opacity:1}.reel strong{font:700 clamp(1.35rem,1.7vw,1.75rem)/1.05 var(--serif);letter-spacing:-.015em}
 .reel time{position:absolute;right:6px;bottom:6px;color:var(--ivory);font-size:.813rem;background:var(--black);padding:2px 5px}
@@ -136,7 +136,6 @@ details p{font-size:1.025rem} details{padding-bottom:0}details[open]{padding-bot
 .poster p{max-width:32ch;margin:0 auto .25rem;font:700 1.36rem/1.16 var(--serif)}
 .poster:hover,.couple:hover{rotate:0deg}
 .gallery{background:#213959}.gallery:before{opacity:.15;mix-blend-mode:screen}
-#album-caption{margin-bottom:2rem;font:700 clamp(1.4rem,2.2vw,2.1rem)/1.2 var(--serif)}
 #prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(1.3rem,3vw,3rem);padding-top:8px}
 .print{width:100%;position:relative;cursor:zoom-in;rotate:var(--tilt);transition:rotate .45s var(--ease),scale .45s var(--ease)}
 .print img{background:var(--paper);width:100%;object-fit:cover;box-shadow:0 16px 20px -10px #01071f85;aspect-ratio:1.35;border:clamp(7px,.8vw,14px) solid var(--ivory);border-bottom-width:clamp(1.25rem,2.3vw,2rem)}
@@ -384,22 +383,11 @@ html.still .backdrop{--scrollstage:0px!important}
 }
 
 
-/* Decorative mounts for live photos.
-   Resizing repeats the sides on tall prints so the eye and leads remain intact. */
-.framed{position:relative;display:block;isolation:isolate;container-type:inline-size;background:#160b0f}
-.framed:after{
- content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
- border:1px solid transparent;
- border-image-source:var(--mount,url(art/album-frame.webp));
- border-image-slice:var(--slices,125 104 132 104);
- border-image-width:8.14cqi 6.77cqi 8.6cqi 6.77cqi;
- border-image-repeat:stretch round;
-}
-#prints .print.framed,#mount.framed{box-shadow:0 18px 25px -11px #08030dd6}
+/* Narrow paper edges leave the entire photograph visible. */
+.framed{position:relative;display:block;isolation:isolate;background:var(--ivory)}
+#prints .print.framed,#mount.framed{box-shadow:0 12px 20px -9px #08030da6}
 #prints .print.framed img,#mount.framed #full{
- box-shadow:none;border:0;padding:8.08% 6.72% 8.54%;background:#11090c;
-}
-#prints .print.framed img,#mount.framed #full{
+ box-shadow:none;border:0;padding:2.4% 2.4% 4%;background:var(--ivory);
  display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;
 }
 #prints .print.framed.portrait{width:67%;margin:auto}
@@ -409,7 +397,7 @@ html.still .backdrop{--scrollstage:0px!important}
 .album-swap{display:block;max-width:100%;min-height:0}
 .album-swap #full{max-width:100%}
 .reel button[aria-current=true] img{opacity:1}
-.reel button time{right:10%;bottom:23%}
+.reel button time{right:5%;bottom:8%}
 @media(max-width:759px){
  #mount.framed{--maxH:max(105px,100dvh - 310px);--maxW:92vw}
  #prints .print.framed.portrait{width:91%}
@@ -429,6 +417,12 @@ html.still .backdrop{--scrollstage:0px!important}
 #platforms{display:grid;grid-template-columns:repeat(3,max-content);gap:0 clamp(12px,2vw,32px)}
 #platforms a{min-height:44px}
 #past{margin-top:2.25rem}
+#past .textlink{display:flex;width:fit-content;max-width:100%}
+@media(max-width:540px){
+ #past details summary{grid-template-columns:minmax(0,1fr) 1.4rem;gap:.25rem .5rem}
+ #past details summary small{grid-column:1;grid-row:2;justify-self:start;margin:0}
+ #past details summary:after{grid-column:2;grid-row:1 / span 2}
+}
 #past summary{display:grid;grid-template-columns:minmax(0,1fr) auto 1.4rem;gap:1rem}
 #past summary:after{margin:0;text-align:center}
 #past summary small{white-space:nowrap}
@@ -436,7 +430,7 @@ html.still .backdrop{--scrollstage:0px!important}
 #past details:last-child{border-bottom:1px solid #28191c3d}
 #past details[open] summary span{color:var(--rouge)}
 #past summary:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
-#map .directory small{max-width:8em}
+#map .directory small{max-width:10em}
 #map .directory a{letter-spacing:-.04em}
 #map .hall{left:81%}
 #player .extras{flex-wrap:wrap;gap:.55rem 1.25rem}
@@ -464,18 +458,6 @@ html.still .backdrop{--scrollstage:0px!important}
  #platforms{grid-template-columns:repeat(2,max-content);column-gap:2rem}
 }
 /* Use the same printed border in the thumbnail and the large print. */
-.framed[data-motif="soft-serve"]{--mount:url(art/mount-soft-serve.webp);--slices:64 56 68 56}
-.framed[data-motif="spectacles"]{--mount:url(art/mount-spectacles.webp);--slices:64 56 68 56}
-.framed[data-motif="keys"]{--mount:url(art/mount-keys.webp);--slices:66 56 74 56}
-.framed[data-motif="swans"]{--mount:url(art/mount-swans.webp);--slices:66 56 74 56}
-.framed[data-motif="flame"]{--mount:url(art/mount-flame.webp);--slices:70 56 104 56}
-.framed[data-motif="ribbon"]{--mount:url(art/mount-ribbon.webp);--slices:70 56 104 56}
-.framed[data-motif="phone"]{--mount:url(art/mount-phone.webp);--slices:64 56 68 56}
-.framed[data-motif="checkout"]{--mount:url(art/mount-checkout.webp);--slices:64 56 68 56}
-.framed[data-motif="service"]{--mount:url(art/mount-service.webp);--slices:66 56 74 56}
-.framed[data-motif="television-set"]{--mount:url(art/mount-television-set.webp);--slices:66 56 74 56}
-.framed[data-motif="pudding"]{--mount:url(art/mount-pudding.webp);--slices:70 56 104 56}
-.framed[data-motif="lips"]{--mount:url(art/mount-lips.webp);--slices:70 56 104 56}
 
 /* Frosty Dan. One timeline, fixed stage marks relative to the van width.
    The van parks at 29%. The first costume cue is at 34%. */
@@ -656,6 +638,8 @@ html.still .street[data-look="disco"] .spark{opacity:1}
 .film-directory{margin-top:2rem;border-color:#f5cb8844}
 .film-directory summary{color:var(--paper);font:700 1rem/1.3 var(--ui)}
 .film-directory summary:is(:hover,:focus-visible),.film-directory[open] summary{color:var(--ivory)}
+.film-directory h4{color:var(--gold);font:700 1rem/1.3 var(--ui);margin:1rem 0 .4rem}
+.film-navigator .filters{flex-wrap:wrap;row-gap:0}
 .film-directory nav{display:grid;gap:.25rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}
 .film-directory a{display:block;color:var(--paper);padding:.6rem 0;font:700 1.38rem/1.2 var(--serif)}
 .film-directory a:hover{color:var(--ivory)}
@@ -724,3 +708,20 @@ html.still .street[data-look="disco"] .spark{opacity:1}
 @media (min-width:760px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:2/1){
  .backdrop,.magic,.secrets{width:min(100%,165svh);height:auto;aspect-ratio:1672/941;inset:49% auto auto 50%;transform:translate(-50%,calc(-50% + var(--scrollstage,0px)))}
 }
+
+/* The performers pivot behind the fixed front edge of the stage. */
+.backdrop picture{position:absolute;inset:0;display:block}
+.backdrop .pose{visibility:hidden;transform-origin:50% 84%}
+.backdrop .onstage{visibility:visible}
+@media(max-width:759px) and (orientation:portrait){
+ .backdrop .pose{transform-origin:50% 75%}
+}
+@media(min-width:760px) and (max-aspect-ratio:11/10){
+ .backdrop,.magic,.secrets{height:min(80vw,76svh);top:49%;bottom:auto}
+ .magic,.secrets{transform:translateY(-50%)}
+}
+.poster .tour-flip{perspective:1150px;cursor:pointer}
+.tour-flip span{display:grid;transform-style:preserve-3d;transition:transform .75s var(--ease)}
+.tour-flip.photo span{transform:rotateY(180deg)}
+.tour-flip img{grid-area:1/1;aspect-ratio:1;object-fit:contain;backface-visibility:hidden}
+.tour-flip img+img{transform:rotateY(180deg)}

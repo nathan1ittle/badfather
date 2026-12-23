@@ -1,23 +1,14 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const albumSwap=$('#album-swap');
-if(albumSwap){
- const image=albumSwap.querySelector('img');
- const drawing=image.getAttribute('src'),alt=image.alt;
- albumSwap.onclick=()=>{
-  const photo=image.getAttribute('src')===drawing;
-  image.src=photo?'art/demonstration.jpg':drawing;
-  image.alt=photo?'Original Demonstration cover by The Bad Father.':alt;
-  albumSwap.setAttribute('aria-label',photo?'Show illustrated Demonstration cover':'Show original Demonstration cover');
- };
-}
+if(albumSwap)setupSleeve(albumSwap);
 const eye=$('#eye'),map=$('#map'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function setMotion(paused){
  document.documentElement.classList.toggle('still',paused);
  document.documentElement.classList.toggle('allow',!paused);
  if(paused)$('#iris').style.transform='';
  document.querySelectorAll('[data-motion]').forEach(b=>{
-  b.textContent=paused?'Play motion':'Pause motion';b.onclick=()=>setMotion(!paused);
+  b.textContent=paused?'Resume animation':'Pause animation';b.onclick=()=>setMotion(!paused);
  });
 }
 setMotion(reduced.matches);
@@ -95,7 +86,8 @@ if(enquiry && !enabled){
 }else if(enabled && document.body.classList.contains("thank-you-page")){
  $('#receipt-note').hidden=true;
  if(location.hash==='#received'){
-  $('#received').textContent='Your message has been sent to The Bad Father.';
+  $('#received').hidden=false;
+  $('#received').textContent='Your message has been sent to Amy and Nathan.';
   try{history.replaceState(null,'',location.pathname)}catch{}
  }
 }
