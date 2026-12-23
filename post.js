@@ -32,9 +32,13 @@ for(const a of document.querySelectorAll('#map nav a,.hot[href]')){
 const account='21547921';
 const formId='';
 const approved=false;
-const enabled=approved && ['badfather.com.au','www.badfather.com.au'].includes(location.hostname) && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(formId);
+const enabled=approved && location.protocol==='https:' && ['badfather.com.au','www.badfather.com.au'].includes(location.hostname) && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(formId);
 const enquiry=$('#enquiry');
-if(enquiry){
+if(enquiry && !enabled){
+ enquiry.addEventListener('submit',event=>event.preventDefault());
+ enquiry.querySelector('fieldset').disabled=true;
+ enquiry.insertAdjacentHTML('beforebegin','<p role="alert">This form is unavailable here. No message has been sent.</p><a class="solid" href="https://badfather.com.au/contact.html">Open secure contact page</a>');
+}else if(enquiry){
  const send=enquiry.querySelector('button'),note=$('#form-note'),alert=$('#response');
  if(enabled){
   send.textContent='Send message';
@@ -51,11 +55,6 @@ if(enquiry){
    if(!field.value.trim())field.setCustomValidity('Please fill in this field.');
   }
   if(!enquiry.reportValidity())return;
-  if(!enabled){
-   enquiry.reset();
-   location.assign('thank-you.html');
-   return;
-  }
   const fields=controls.map(el=>({objectTypeId:'0-1',name:el.name,value:el.value.trim()}));
   const context={pageUri:location.origin+location.pathname,pageName:document.title};
   send.disabled=true;send.textContent='Sending…';enquiry.setAttribute('aria-busy','true');

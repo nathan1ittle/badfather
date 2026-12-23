@@ -42,3 +42,12 @@ body.listening #cookie-prompt{bottom:7rem;max-height:calc(100dvh - 8rem)}
  .cookie-buttons button{padding:.55rem .42rem;font-size:.9rem}
 }
 @media(max-height:320px){body.listening #cookie-prompt{top:.5rem;bottom:auto;max-height:45dvh}}
+
+/* Keep the eye, ticket and all three music links unobstructed. */
+main > .stage + #cookie-prompt{position:relative;inset:auto;z-index:1;display:flex;align-items:center;justify-content:center;gap:.4rem 1.6rem;flex-wrap:wrap;width:100%;max-height:none;padding:.8rem 5vw;border:0;box-shadow:none;font-size:.94rem;text-wrap:pretty}
+main > #cookie-prompt .cookie-buttons{margin:0}
+@media(max-width:759px){
+ main > .stage + #cookie-prompt{padding:1.1rem 5vw;text-align:center}
+ main > #cookie-prompt .cookie-buttons{justify-content:center;gap:.24rem}
+ main > #cookie-prompt .cookie-buttons button{flex-basis:auto}
+}

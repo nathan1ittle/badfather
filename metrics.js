@@ -115,10 +115,12 @@
   (publicSite?'<p>We remember your choice for six months. You can change it here at any time.</p>':'')+
   '<label><input type="checkbox" name="stats"><span><b>Google Analytics</b>Measures visits, music previews, video plays and enquiries. We don’t send your name, email address or message.</span></label>'+
   (marketing ? '<label><input type="checkbox" name="ads"><span><b>Meta Pixel</b>Shares page visits and completed enquiries with Meta to measure advertising on Facebook and Instagram.</span></label>' : '')+
-  '<p>When you play music or videos, Apple or YouTube may receive information about your device.</p>'+
+  '<p>Apple or YouTube may receive device information when you open a player or visit a video page.</p>'+
   '<div class="cookie-buttons">'+options+'<button type="button" class="cookie-link" data-save>Save choices</button></div>'+
   '<button type="button" class="cookie-close" aria-label="Close cookie settings">×</button>';
  document.body.append(prompt,settings);
+ const firstScene = document.querySelector('main > .stage');
+ if (firstScene) firstScene.after(prompt);
  const statsBox = settings.querySelector('[name="stats"]');
  const adBox = settings.querySelector('[name="ads"]');
  function choose(analytics,advertising) {
@@ -178,7 +180,9 @@
   }
   if (!Object.hasOwn(services,a.hostname)) return;
   const provider=services[a.hostname];
-  if (a.closest('#platforms') || a.id==='apple-link' || (a.id==='outgoing' && provider==='apple_music')) {
+  if (a.closest('.hero-services')) {
+   count(provider==='youtube'?'social_click':'music_service_click',{provider,placement:'home'});
+  } else if (a.closest('#platforms') || a.id==='apple-link' || (a.id==='outgoing' && provider==='apple_music')) {
    count('music_service_click',{provider,placement:a.closest('#platforms')?'ep':'player'});
   } else if (a.closest('.social,.tiny-social') || (provider==='youtube' && a.pathname==='/@BadFather')) {
    count('social_click',{provider});
