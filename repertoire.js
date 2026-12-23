@@ -4,10 +4,10 @@ const songs = [
     "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/d3/f4/8c/d3f48cd5-e0ec-cf03-10f1-18249530ebd6/mzaf_7176099698546627568.plus.aac.p.m4a",
     "url": "https://music.apple.com/au/album/take-on-me/1281565945?i=1281566129",
     "length": 147,
-    "plate": 3,
-    "side": "left",
-    "alt": "A man wears trial lenses while a woman holds up a small round lens.",
-    "line": "The Bad Father cover a-ha’s Take On Me. An eye test was in order."
+    "plate": "take-on-me",
+    "side": "center",
+    "alt": "Nathan kicks and Amy lifts a knee beneath a disco ball, flanked by two bronze cat statues.",
+    "line": "The Bad Father cover a-ha’s Take On Me."
   },
   {
     "title": "Frosty Dan",
@@ -181,7 +181,12 @@ const illustrated=[
  ["street","Frosty Dan’s route","The ice-cream van’s route through the suburbs of Klamidia."],
  ["night-phone","X and Y, close up","The Bad Father at the microphone, inspired by TasPride in Hobart."],
  ["dan","Frosty Dan’s van","Frosty Dan at the window of his red and white ice-cream van."],
- ["switchboard","Contact","X and Y on two red receivers connected by a heart-shaped cord."]
+ ["switchboard","Contact","X and Y on two red receivers connected by a heart-shaped cord."],
+ ["tour-stage","The Correction Tour","Amy sings and Nathan plays the keyboard under red velvet curtains."],
+ ["correct","Correct","Amy and Nathan perform their song ‘Correct’ in front of a game show clock at Feast Festival in 2008."],
+ ["love-song","Love Song","Four surveillance cameras follow Amy through the lounge, kitchen, bathroom and bedroom in the Love Song projections."],
+ ["monkey-dance","Monkey Dance","Amy sings as Nathan and two dancers in pink join her in a high-knee aerobics routine at Feast Festival in 2007."],
+ [3,"Take On Me · Eye test","Nathan wears trial lenses while Amy holds up a small round lens.","left"]
 ];
 const filmNotes=[
   "The Bad Father’s music video for their cover of a-ha’s Take On Me.",
@@ -190,7 +195,7 @@ const filmNotes=[
   "A single man falls for the woman at the supermarket checkout. He’s buying a butternut pumpkin.",
   "Amy Bodossian and Nathan Little perform Room Service live as X and Y.",
   "Daddy tells the story of an estranged father at Christmas.",
-  "The Bad Father’s 2009 music video for Love Song takes a suburban detour to the shops.",
+  "In the 2009 video for Love Song, Amy looks straight into the kitchen surveillance camera.",
   "A clown, a ghost and a banana appear on the screen behind X and Y in this live performance.",
   "The Bad Father perform Teller Machine on The Correction Tour at the 2010 Melbourne International Comedy Festival.",
   "The Bad Father perform Mega live at Feast Festival in Adelaide.",

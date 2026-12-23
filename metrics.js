@@ -11,10 +11,10 @@
  const key = 'tbf.choices.v1';
  const disable = 'ga-disable-' + measurementId;
  const route = location.pathname.replace(/\/index\.html$/, '/');
- const knownPage = /^\/(?:contact|thank-you|demonstration|frosty-dan|daddy|hes-behind-you|room-service|take-on-me|frosty-dan-euroklapp|a-message-from-daddy|spicks-and-specks)?(?:\.html|\/)?$/.test(route);
+ const knownPage = /^\/(?:privacy-policy|contact|thank-you|demonstration|frosty-dan|daddy|hes-behind-you|room-service|take-on-me|frosty-dan-euroklapp|a-message-from-daddy|spicks-and-specks)?(?:\.html|\/)?$/.test(route);
  const safePage = location.origin + (knownPage ? route : '/404.html');
 
- // Honour previous refusals regardless of the current pixel ID. Do not store new choices.
+ // Honour previous refusals regardless of the current pixel ID.
  function previousChoice() {
   try { return JSON.parse(localStorage.getItem(key)) } catch { return null }
  }
@@ -23,6 +23,35 @@
     [navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(value=>value==='1'||value==='yes'||value===1);
  }
  const previous = previousChoice();
+ const button = document.getElementById('analytics-choice');
+ if (button) {
+  const status = document.getElementById('choice-status');
+  if (optedOut() || window[disable] === true) {
+   status.textContent='Analytics is off because of your browser settings.';
+  } else {
+   const off = previous?.stats === false;
+   button.hidden=false;
+   button.textContent=off?'Turn on analytics':'Turn off analytics';
+   status.textContent=off?'Analytics is off in this browser.':'Analytics is on in this browser.';
+   button.onclick=()=>{
+    try {
+     localStorage.setItem(key,JSON.stringify({...previousChoice(),stats:off}));
+    } catch {
+     status.textContent='Your browser blocked this change. Allow site storage or use Do Not Track.';
+     return;
+    }
+    if (!off) {
+     window[disable]=true;
+     for (const name of ['_ga','_ga_'+measurementId.slice(2)]) {
+      document.cookie=name+'=; Max-Age=0; Path=/; Domain='+domain+'; Secure';
+     }
+    }
+    location.reload();
+   };
+  }
+  window.addEventListener('storage',e=>{if(e.key===key || e.key===null) location.reload()});
+  window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()});
+ }
  if (optedOut() || window[disable] === true || previous?.stats === false) return;
  let ads = /^[1-9]\d{8,19}$/.test(pixelId) && previous?.ads !== false;
  let googleReady = false, pixelReady = false;
@@ -71,7 +100,6 @@
      !/[?#]/.test(document.referrer) &&
      /^(?:#(?:home|music|videos|gallery|about|shows|frosty-dan|received))?$/.test(location.hash)) {
   startPixel();
-  document.querySelector('.analytics-note')?.append(' Meta measures page visits and completed enquiries.');
  }
  function respectOptOut() {
   const saved = previousChoice();

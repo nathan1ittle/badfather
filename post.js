@@ -39,10 +39,9 @@ if(enquiry && !enabled){
  enquiry.querySelector('fieldset').disabled=true;
  enquiry.insertAdjacentHTML('beforebegin','<p role="alert">This form is unavailable here. No message has been sent.</p><a class="solid" href="https://badfather.com.au/contact.html">Open secure contact page</a>');
 }else if(enquiry){
- const send=enquiry.querySelector('button'),note=$('#form-note'),alert=$('#response');
+ const send=enquiry.querySelector('button'),alert=$('#response');
  if(enabled){
   send.textContent='Send message';
-  note.textContent='We use HubSpot to receive your details and reply to your message.';
  }
  const keys=['firstname','lastname','email','message'];
  const controls=keys.map(name=>enquiry.elements.namedItem(name));

@@ -258,7 +258,7 @@ $('#turnup').onclick=()=>dial(-1);$('#turndown').onclick=()=>dial(1);
 screen.onclick=$('#watch').onclick=()=>loadMedia(channel);
 showReel('All');
 // The archive
-const drawings=illustrated.map(([k,title,alt])=>({key:k,src:art(k),title,alt}));
+const drawings=illustrated.map(([k,title,alt,side])=>({key:k,src:art(k),title,alt,side}));
 const tallPrints=new Set(['0156','0163','0176','0178']);
 const photos=frames.map(([num,alt])=>({format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num],src:art('TPF_'+num),title:'TasPride, Hobart',alt:'6 November 2009. '+alt}));
 const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
@@ -305,7 +305,7 @@ function openViewer(choices,j){
 const original={format:'sleeve',title:'Demonstration',src:img('art/demonstration.jpg'),alt:'The original EP sleeve, 2011.'};
 $('#record').onclick=()=>side==='song'?openViewer(songbook,current):side==='original'?openViewer([original],0):openViewer(allArt,1);
 $('#openbook').onclick=()=>openViewer(songbook,side==='song'?current:0);
-$$('[data-art]').forEach(b=>b.onclick=()=>openViewer(allArt,allArt.findIndex(r=>r.key===+b.dataset.art)));
+$$('[data-art]').forEach(b=>b.onclick=()=>openViewer(allArt,allArt.findIndex(r=>String(r.key)===b.dataset.art)));
 $('#prevPhoto').onclick=()=>changeFrame(frame-1);$('#nextPhoto').onclick=()=>changeFrame(frame+1);
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')changeFrame(frame-1);if(e.key==='ArrowRight')changeFrame(frame+1)};
 let startTouch=null;

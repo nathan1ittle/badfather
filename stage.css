@@ -281,7 +281,7 @@ h1{width:90%;top:13.5%}.invitation{bottom:3%;gap:1.3vh;width:100%}.ticket{width:
 @media(max-width:420px){#mini{display:none}.film-navigator .navbtn{width:100%;justify-content:space-between}.song-actions{gap:1rem}.song-actions .solid{font-size:.8125rem}.viewnav{gap:1.2rem}}
 @media(max-width:355px){.quick{gap:.65rem}.quick a{letter-spacing:.055em}.story button{font-size:.85rem}.filters{gap:.78rem}.filters button{font-size:.87rem}.song-actions{gap:.8rem}.song-actions button{font-size:.8rem}.compact #eye{gap:6px}#mast.compact .small-logo img{width:166px}.navbtn{gap:.75rem}#deck{padding-inline:6px;column-gap:0}}
 html.still *,html.still *:after,html.still *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-html.still .backdrop{--scrollstage:0!important}
+html.still .backdrop{--scrollstage:0px!important}
 @media(prefers-reduced-motion:reduce){html:not(.allow) *,html:not(.allow) *:before,html:not(.allow) *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 

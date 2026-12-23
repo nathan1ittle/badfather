@@ -69,8 +69,14 @@
 .postmark:has(>.watch-film){display:block;max-width:1376px}
 .watch-film{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);align-items:center;gap:clamp(2.25rem,4vw,4.5rem)}
 .watch-screen{width:100%;box-shadow:0 .9rem 1.15rem -.6rem #28191c66}
-.watch-window{padding:6.15% 5.15% 6.6%;background:var(--black)}
-.watch-screen:after{border-image-width:6.1cqi 5.1cqi 6.55cqi}
+/* Reserve the artwork outside the player even when YouTube gets its own layer. */
+.watch-screen:after{content:none}
+.watch-window{
+ background:var(--black);
+ border:solid transparent;
+ border-width:6.15cqi 5.15cqi 6.6cqi;
+ border-image:var(--mount) var(--slices) / 1 stretch round;
+}
 .watch-window iframe{display:block;aspect-ratio:16/9;width:100%;height:auto;min-height:200px;border:0;background:var(--black)}
 .watch-window iframe:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .post .watch-copy h1{font-size:clamp(3.25rem,5vw,5.2rem);line-height:.98;text-wrap:balance;overflow-wrap:break-word}
