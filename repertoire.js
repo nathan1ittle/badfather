@@ -154,18 +154,39 @@ const films = [
   }
 ];
 
-// The live photos follow the camera sequence, ending outside the venue.
-const frames=[
+// Keep the two festival sets in camera order for Past shows.
+const feastFrames=[
+ ['PB220041','Monkey Dance','Amy leads the aerobics routine with Nathan and two dancers in pink.'],
+ ['PB220043','Monkey Dance','The dancers strike a pose on either side of Amy.'],
+ ['PB220055','Room Service','Amy sits in the shadows as Nathan sings in the spotlight.'],
+ ['PB220061','The Correction Tour','Nathan and Amy step forward with the two backing dancers.'],
+ ['PB220065','The Correction Tour','Four arms fan out behind Amy’s sequinned jacket.'],
+ ['PB220091','The Correction Tour','The audience applauds the four performers.']
+];
+const tourFrames=[
+ ['take-floor','Take On Me','Music video still. Nathan and Amy lie between the bronze cats in the closing shot.'],
+ ['live-floor','On stage','Nathan sings in a grass skirt as Amy lies on the stage under green lights.'],
+ ['live-backing-singers','On stage','Amy leans into the crowd with Nathan and two singers in bright wigs.'],
+ ['live-keyboard','On stage','Nathan holds out the keyboard as Amy throws her arms wide.'],
+ ['live-silver','On stage','Amy turns to Nathan as he sings in a silver jumpsuit.'],
+ ['live-alleykat','On stage, 2009','Nathan at the microphone. Photo by alleykat.']
+];
+const tasFrames=[
  ['0152','Amy and Nathan sing under red lights at the Brisbane Hotel.'],
  ['0156','Nathan plays the keyboard alongside Amy.'],
+ ['0161','Amy and Nathan lean towards one another under the stage lights.'],
  ['0163','Amy leans back on a stool as she sings.'],
+ ['0164','Nathan sings in a white feather boa and red scarf.'],
  ['0165','Amy raises the microphone while Nathan plays behind her.'],
  ['0166','Amy reaches over her head, still balanced on the stool.'],
  ['0167','The stage lights catch Amy’s glasses.'],
+ ['0172','Amy raises both arms in silhouette against the projection.'],
  ['0176','Amy sings with Nathan just behind her.'],
  ['0178','Amy leans towards the audience at the front of the stage.'],
  ['0179','A giant ice-cream cone lights up the screen behind the duo.'],
+ ['0183','Nathan stands against a spiral of red and white stripes.'],
  ['0186','Amy in sequins and Nathan in a grass skirt perform against a mountain backdrop.'],
+ ['0189','Amy dances in front of a Happy Birthday projection.'],
  ['0194','Nathan dances in a grass skirt in front of a wall of projected flames.'],
  ['0197','The Brisbane Hotel sign on Liverpool Street in Hobart.']
 ];
@@ -206,6 +227,10 @@ const filmNotes=[
 
 // Motifs stay with the photo or film, even when its position changes.
 const photoMounts={
+ 'PB220041':'ribbon','PB220043':'flame','PB220055':'service','PB220061':'swans',
+ 'PB220065':'spectacles','PB220091':'television-set',
+ 'take-floor':'television-set','live-floor':'swans','live-backing-singers':'lips','live-keyboard':'keys','live-silver':'eye','live-alleykat':'phone',
+ '0161':'swans','0164':'phone','0172':'eye','0183':'ribbon','0189':'pudding',
  '0152':'eye','0156':'keys','0163':'service','0165':'swans',
  '0166':'ribbon','0167':'spectacles','0176':'lips','0178':'checkout',
  '0179':'soft-serve','0186':'television-set','0194':'flame','0197':'phone'

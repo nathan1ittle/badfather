@@ -259,12 +259,20 @@ screen.onclick=$('#watch').onclick=()=>loadMedia(channel);
 showReel('All');
 // The archive
 const drawings=illustrated.map(([k,title,alt,side])=>({key:k,src:art(k),title,alt,side}));
-const tallPrints=new Set(['0156','0163','0176','0178']);
-const photos=frames.map(([num,alt])=>({num,format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num],src:art('TPF_'+num),title:'TasPride, Hobart',alt:'6 November 2009. '+alt}));
+const tallPrints=new Set(['live-floor','PB220065','0156','0163','0176','0178']);
+function livePhoto(num,src,title,alt){
+ return {num,src,title,alt,format:tallPrints.has(num)?'portrait':'landscape',motif:photoMounts[num]};
+}
+const feastPhotos=feastFrames.map(([num,title,alt])=>livePhoto(num,art(num),title,'Feast Festival, Adelaide · 22 November 2007. '+alt));
+const tourPhotos=tourFrames.map(([num,title,alt])=>livePhoto(num,img('art/'+num+'.jpg'),title,alt));
+const tasPhotos=tasFrames.map(([num,alt])=>livePhoto(num,art('TPF_'+num),'TasPride, Hobart','Brisbane Hotel · 6 November 2009. '+alt));
+const highlights=['PB220041','take-floor','0164','live-silver','live-backing-singers','0186'];
+const archive=[...feastPhotos,...tourPhotos,...tasPhotos];
+const photos=[...highlights.map(id=>archive.find(photo=>photo.num===id)),...archive.filter(photo=>!highlights.includes(photo.num))];
 const songbook=songs.map((s,i)=>({src:art(s.plate),title:s.title,alt:s.alt,line:s.line,side:s.side,song:i}));
 // Follow the EP cover with all six sleeves in track order.
 const allArt=drawings.flatMap(card=>card.key===6?[card,...songbook]:[card]);
-const liveReferences=new Map([['night','0152'],['night-phone','0176'],[7,'0186']]);
+const liveReferences=new Map([['monkey-dance','PB220041'],['night','0152'],['night-phone','0176'],[7,'0186']]);
 function openArt(key){
  const index=allArt.findIndex(card=>card.key!==undefined&&String(card.key)===String(key));
  if(index>=0)openViewer(allArt,index);
@@ -301,6 +309,7 @@ function changeFrame(j,showPhoto=false){
   action('Play preview',()=>{viewer.close();startSong(card.song)});
   action(card.song===4?'Watch live performance':'Watch video',()=>loadMedia(card.song))
  }
+ if(card.num==='take-floor')action('Watch Take On Me',()=>loadMedia(0));
  if(card.key==='switchboard')action('Contact the band',()=>location.assign('contact.html'));
  if(liveReferences.has(card.key)){
   const index=photos.findIndex(photo=>photo.num===liveReferences.get(card.key));
@@ -335,7 +344,7 @@ function gallery(set,expanded=false){
  const photo=set==='photos';
  const collection=photo?photos:allArt;
  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===set));
- $('#album-caption').textContent=photo?'TasPride · Brisbane Hotel, Hobart · 6 November 2009':'Tour portraits, song illustrations and EP artwork';
+ $('#album-caption').textContent=photo?'Live performances and the closing shot from Take On Me':'Tour portraits, song illustrations and EP artwork';
  prints.replaceChildren();
  for(const [i,card] of collection.entries()){
   if(!expanded && i===6)break;
@@ -348,12 +357,13 @@ function gallery(set,expanded=false){
   if(!photo&&!card.side&&card.key!=='night-phone')image.style.aspectRatio='auto';
   b.append(image);b.onclick=()=>openViewer(collection,i);prints.append(b)
  }
- more.textContent=expanded?'Show fewer':'View all '+collection.length+(photo?' live photos':' illustrations');
+ more.textContent=expanded?'Show fewer':'View all '+collection.length+(photo?' photos':' illustrations');
  more.onclick=()=>{gallery(set,!expanded);if(expanded)visit('gallery',false)};
 }
 $$('[data-set]').forEach(b=>b.onclick=()=>{gallery(b.dataset.set);turn(prints,[{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}])});
 gallery('drawings');
-$('#taspride').onclick=()=>{gallery('photos');visit('gallery')};
+$('#taspride').onclick=()=>openViewer(tasPhotos,0);
+$('#feast-photos').onclick=()=>openViewer(feastPhotos,0);
 $('[data-year]').textContent=new Date().getFullYear();
 $$('a[href^="https://"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 syncMast();
