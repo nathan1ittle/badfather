@@ -82,9 +82,9 @@ h1 img{width:100%}
 .skyline{position:absolute;bottom:1px;left:-3%;width:106%;height:90%;display:flex;align-items:end}.skyline svg{width:100%;height:100%}
 /* Night over Klamidia */
 .stage{background:#1e1217}.house{background:#1e1217 url(art/grain.svg);background-blend-mode:multiply}
-.backdrop{height:min(93%,61vw);top:3%;bottom:auto;mask-image:linear-gradient(black 0%,black 89%,transparent 100%);transform:translateY(var(--scrollstage,0))}
+.backdrop{height:min(93%,61vw);top:3%;bottom:auto;mask-image:linear-gradient(black 0%,black 89%,transparent 100%)}
 .backdrop img{width:100%;height:100%;object-fit:cover;animation:focus-in 1.45s var(--ease) both}
-@media(min-width:760px) and (max-aspect-ratio: 3/2){.backdrop{height:65vw;top:48%;transform:translateY(calc(-50% + var(--scrollstage,0px)));mask-image:linear-gradient(transparent,black 7%,black 89%,transparent)}}
+@media(min-width:760px) and (max-aspect-ratio: 3/2){.backdrop{height:65vw;top:48%;transform:translateY(-50%);mask-image:linear-gradient(transparent,black 7%,black 89%,transparent)}}
 @media(min-width:760px) and (max-aspect-ratio: 11/10){.backdrop{height:84%;top:47%}.backdrop img{object-fit:cover}h1{width:69%;top:10%}}
 @media(min-aspect-ratio: 2/1){.backdrop img{object-fit:cover;object-position:center 48%;max-width:186vh;margin:auto;mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}}
 .aura{background:linear-gradient(#1c1014 0%,transparent 10%,transparent 81%,#1c1014e8 96%,#1c1014)}
@@ -120,7 +120,7 @@ h1{width:min(52%,90vh,1080px);top:4.7%}
 .reel button[aria-current=true]{color:var(--gold)}
 .reel button:hover img{opacity:1}.reel strong{font:700 clamp(1.35rem,1.7vw,1.75rem)/1.05 var(--serif);letter-spacing:-.015em}
 .reel time{position:absolute;right:6px;bottom:6px;color:var(--ivory);font-size:.813rem;background:var(--black);padding:2px 5px}
-.theatre,.duo,.contact{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.theatre,.contact{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .theatre h2,.duo h2{color:var(--rouge)}
 .bill h3{margin-top:2.5rem;margin-bottom:.8rem;font-size:clamp(2rem,2.75vw,2.75rem)}
 .bill p{max-width:37ch}.bill a,.bill button{color:var(--rouge)}.bill a:hover{color:var(--black)}
@@ -131,10 +131,10 @@ details p{font-size:1.025rem} details{padding-bottom:0}details[open]{padding-bot
 .poster{background:#fbe0b3;position:relative;rotate:2deg;text-align:center;padding:1.2rem 1.2rem 1.9rem;box-shadow:0 19px 35px -16px #441f1d6e;outline:1.5px solid var(--rouge);outline-offset:-10px;transition:rotate .45s var(--ease)}
 .poster:before{content:'THE BAD FATHER';font:bold .9rem var(--ui);letter-spacing:.26em;color:var(--rouge);display:block;padding:.7rem 0 1.1rem}
 .poster img{width:100%;height:auto}
-.poster button:first-child,.couple button{display:block;width:100%;cursor:zoom-in}
+.poster button:first-child{display:block;width:100%;cursor:zoom-in}
 .poster .below{font-size:clamp(2.7rem,4.75vw,5rem);line-height:1;margin:.65rem 0;font-style:italic;color:var(--rouge)}
 .poster p{max-width:32ch;margin:0 auto .25rem;font:700 1.36rem/1.16 var(--serif)}
-.poster:hover,.couple:hover{rotate:0deg}
+.poster:hover{rotate:0deg}
 .gallery{background:#213959}.gallery:before{opacity:.15;mix-blend-mode:screen}
 #prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(1.3rem,3vw,3rem);padding-top:8px}
 .print{width:100%;position:relative;cursor:zoom-in;rotate:var(--tilt);transition:rotate .45s var(--ease),scale .45s var(--ease)}
@@ -142,7 +142,6 @@ details p{font-size:1.025rem} details{padding-bottom:0}details[open]{padding-bot
 .print.art img{aspect-ratio:1;border:0}
 .print:hover,.print:focus-visible{z-index:1;rotate:0deg;scale:1.055}
 .more{display:flex;justify-content:center;margin-top:2.7rem}
-.couple{rotate:-2deg;box-shadow:0 20px 32px -16px #28191c66;transition:rotate .45s}
 .story p{margin:1.1rem 0;max-width:44ch}.story .opening{font:700 clamp(1.7rem,2.35vw,2.55rem)/1.12 var(--serif);letter-spacing:-.025em}
 .story a,.story .textlink{color:var(--rouge)}
 #contact{background:#231419;padding-bottom:2.6rem}.contact{grid-template-columns:1.8fr 1fr;gap:4%}.contact h2{font-size:clamp(3rem,5.8vw,6rem)}
@@ -225,7 +224,7 @@ dialog::backdrop{background:#10090c}.dismiss{position:fixed;right:max(20px,3vw);
 .links{gap:18px}.links a{font-size:.75rem}#mast.compact{gap:2vw}.compact #eye svg{width:42px}
 .track{gap:12px;min-height:51px}.sleeve-caption{gap:1rem}.sleeve-caption button,.textlink{font-size:.9375rem}
 .screening{gap:4%}.reel{grid-auto-columns:calc((100% - 66px)/4)}
-.theatre,.duo{gap:6%}.mapframe{width:92%;grid-template-columns:28fr 66fr;gap:4%}.directory small{display:none}
+.theatre{gap:6%}.mapframe{width:92%;grid-template-columns:28fr 66fr;gap:4%}.directory small{display:none}
 #deck{gap:1.6vw;grid-template-columns:1fr auto 1fr 48px}#deck #moremusic{display:none}
 }
 @media(max-width:900px){
@@ -246,7 +245,7 @@ body{font-size:1.0625rem}.scene{padding-block:4.2rem}h2{font-size:clamp(3.5rem,1
 .stage{min-height:540px}.backdrop{top:0;height:100%;mask-image:none}.aura{background:none}
 h1{width:90%;top:13.5%}.invitation{bottom:3%;gap:1.3vh;width:100%}.ticket{width:clamp(238px,64vw,325px)}.ticket span{font-size:clamp(1.48rem,6vw,2.1rem)}
 .quick{gap:clamp(.7rem,3.4vw,1.35rem)}.quick a{font-size:clamp(.75rem,3.2vw,.875rem);letter-spacing:.105em}.quick i{width:4px;height:4px}
-.music-grid,.screening,.theatre,.duo,.contact{display:flex;flex-direction:column;align-items:stretch;gap:2rem}
+.music-grid,.screening,.theatre,.contact{display:flex;flex-direction:column;align-items:stretch;gap:2rem}
 .record-area{width:min(92%,410px);margin:auto}.sleeves{margin-top:1rem}.sleeve-caption{margin:1.7rem auto 0;justify-content:center}
 .track strong{font-size:clamp(1.37rem,5.5vw,1.75rem)}
 #album-title{font-size:clamp(2.9rem,12.8vw,4.8rem)}
@@ -256,7 +255,7 @@ h1{width:90%;top:13.5%}.invitation{bottom:3%;gap:1.3vh;width:100%}.ticket{width:
 .programme p{margin:.8rem 0 1.3rem}.programme h3{font-size:3rem}.kicker{margin-bottom:.8rem;font-size:.78rem}
 .film-navigator{margin:1rem 0 .2rem;gap:.2rem;flex-wrap:wrap}.navbtn{gap:1rem}
 .filters button,.navbtn button{font-size:.9375rem}.reel{grid-auto-columns:42%;gap:16px}.reel strong{font-size:1.3rem}
-.poster,.couple{width:min(94%,420px);margin:1rem auto 0}.poster .below{font-size:2.7rem}
+.poster{width:min(94%,420px);margin:1rem auto 0}.poster .below{font-size:2.7rem}
 #prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .95rem}
 #prints .print:not(.art) img{aspect-ratio:1.05}#prints .print:first-child{grid-column:1/-1;width:83%;margin:auto;margin-bottom:.6rem}
 #prints .print:nth-child(even):last-child{grid-column:1/-1;width:85%;margin:auto}
@@ -280,18 +279,17 @@ h1{width:90%;top:13.5%}.invitation{bottom:3%;gap:1.3vh;width:100%}.ticket{width:
 @media(max-width:420px){#mini{display:none}.film-navigator .navbtn{width:100%;justify-content:space-between}.song-actions{gap:1rem}.song-actions .solid{font-size:.8125rem}.viewnav{gap:1.2rem}}
 @media(max-width:355px){.quick{gap:.65rem}.quick a{letter-spacing:.055em}.story button{font-size:.85rem}.filters{gap:.78rem}.filters button{font-size:.87rem}.song-actions{gap:.8rem}.song-actions button{font-size:.8rem}.compact #eye{gap:6px}#mast.compact .small-logo img{width:166px}.navbtn{gap:.75rem}#deck{padding-inline:6px;column-gap:0}}
 html.still *,html.still *:after,html.still *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-html.still .backdrop{--scrollstage:0px!important}
 @media(prefers-reduced-motion:reduce){html:not(.allow) *,html:not(.allow) *:before,html:not(.allow) *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
 /* Details in the night drawing are live links. */
-.magic,.secrets{position:absolute;inset:3% 0 auto;height:min(93%,61vw);transform:translateY(var(--scrollstage,0));pointer-events:none}
+.magic,.secrets{position:absolute;inset:3% 0 auto;height:min(93%,61vw);pointer-events:none}
 .magic{overflow:hidden}.secrets{z-index:2}
 .hidden-scene{position:absolute;pointer-events:auto;border-radius:40%;display:grid;place-items:center}
 .hidden-scene span{position:absolute;top:98%;white-space:nowrap;background:var(--paper);color:var(--ink);font:italic 700 1.45rem/1 var(--serif);padding:.53rem 1rem;rotate:-3deg;box-shadow:0 3px 10px #28191c30;opacity:0;transition:opacity .24s,transform .4s var(--ease);pointer-events:none;transform:translateY(15px)}
 .hidden-scene:is(:focus-visible,:hover) span{opacity:1;transform:none}
 .moon{left:4.7%;top:10%;width:10%;height:21%}.moon span{left:25%}
-.balloon{left:88%;top:24%;width:8%;height:18%}.icevan{left:4.3%;top:72%;width:8.6%;height:15%}
+.balloon{left:88%;top:24%;width:8%;height:18%}
 .wires{position:absolute;inset:0;width:100%;height:100%}
 .wires path{stroke-linecap:round;stroke-width:5;stroke:#ffca85;stroke-dasharray:12 988;animation:signal 7s ease-in infinite;opacity:0}
 @keyframes signal{0%,30%{opacity:0;stroke-dashoffset:0}35%,64%{opacity:.95}73%,100%{opacity:0;stroke-dashoffset:-1000}}
@@ -320,20 +318,17 @@ html.still .backdrop{--scrollstage:0px!important}
 #map[open] .directory a{animation:rise .6s var(--ease) both}
 #map[open] .directory nav a:nth-child(2){animation-delay:.04s}#map[open] .directory nav a:nth-child(3){animation-delay:.08s}#map[open] .directory nav a:nth-child(4){animation-delay:.12s}
 #map[open] .directory nav a:nth-child(5){animation-delay:.16s}#map[open] .directory nav a:nth-child(6){animation-delay:.2s}
-.change{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:2rem;color:var(--rouge);flex-wrap:wrap}
-.change span{font:italic 700 1.35rem var(--serif)}
-.couple button{background:var(--paper);aspect-ratio:1}
-.couple img{width:100%;height:100%;object-fit:cover}.couple button{position:relative;overflow:hidden}.couple img{position:absolute;inset:0}
-.couple img.dress{height:68%;top:16%}
+
+
 #mast.compact{background:#160d10}
-@media(min-width:760px) and (max-aspect-ratio:3/2){.magic,.secrets{height:65vw;top:48%;transform:translateY(calc(-50% + var(--scrollstage,0px)))}}
+@media(min-width:760px) and (max-aspect-ratio:3/2){.magic,.secrets{height:65vw;top:48%;transform:translateY(-50%)}}
 @media(min-width:760px) and (max-aspect-ratio:11/10), (min-aspect-ratio: 2/1){.magic,.secrets{display:none}}
 @media(min-width:760px) and (max-height:670px){.magic,.secrets{height:90%}}
 @media(max-width:759px){
- .magic,.secrets{top:0;height:100%}.moon{top:25%;left:2%;width:13%;height:10%}.balloon{left:84%;top:29%;width:14%;height:10%}.icevan{left:0;top:67%;width:14%;height:9%}
- .puffs,.wires{display:none}.balloon span{right:1rem}.icevan span{left:1rem}.comet{top:33%}.comet.second{top:33%}
- .hot span{font-size:1.02rem;padding:.25rem .58rem}.horn{font-size:1.12rem}.change{margin-top:1.3rem;justify-content:space-around}
- .change span{font-size:1.2rem}.song-actions{gap:.25rem .85rem}
+ .magic,.secrets{top:0;height:100%}.moon{top:25%;left:2%;width:13%;height:10%}.balloon{left:84%;top:29%;width:14%;height:10%}
+ .puffs,.wires{display:none}.balloon span{right:1rem}.comet{top:33%}.comet.second{top:33%}
+ .hot span{font-size:1.02rem;padding:.25rem .58rem}.horn{font-size:1.12rem}
+ .song-actions{gap:.25rem .85rem}
 }
 @media(max-width:759px) and (min-aspect-ratio:2/3){.magic,.secrets{display:none}}
 .still :is(.horn,.puffs,.comet){display:none}
@@ -371,7 +366,7 @@ html.still .backdrop{--scrollstage:0px!important}
 }
 
 
-.icevan span{left:12%}.balloon span{right:17%}
+.balloon span{right:17%}
 @media(max-height:485px) and (orientation:landscape){
  #viewer{padding:1rem 5rem 1rem 2rem;gap:.25rem}
  #plate{display:grid;grid-template-columns:1.4fr 1fr;width:100%}
@@ -609,15 +604,8 @@ html.still .street[data-look="disco"] .spark{opacity:1}
  .stub .solid{min-height:48px;padding:.85rem 1rem}
 }
 
-/* Keep the portrait alongside the longer biography where space allows. */
-@media(min-width:760px){
- .duo{align-items:start;grid-template-columns:minmax(0,9fr) minmax(0,11fr)}
- .dressing{margin-top:1rem}
-}
-@media(min-width:760px) and (min-height:640px){
- .dressing{position:sticky;top:calc(var(--bar) + 2.4rem);width:min(100%,100dvh - 15rem);justify-self:center}
-}
-.story h2{max-width:6.4em;text-wrap:balance}
+.duo{max-width:46rem}
+.story h2{text-wrap:balance}
 .story p{max-width:60ch;text-wrap:pretty}
 #band-bio{margin:1.6rem 0}
 #band-bio .opening{line-height:1.16}
@@ -704,7 +692,7 @@ html.still .street[data-look="disco"] .spark{opacity:1}
 @media (max-width:759px) and (orientation:portrait){
  .backdrop,.secrets,.magic{
   inset:50% auto auto 50%;width:min(100vw,51svh);height:auto;aspect-ratio:862/1825;
-  transform:translate(-50%,calc(-50% + var(--scrollstage,0px)));
+  transform:translate(-50%,-50%);
  }
  .backdrop{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
  .backdrop img{object-fit:contain;mask-image:none}
@@ -717,7 +705,7 @@ html.still .street[data-look="disco"] .spark{opacity:1}
  .backdrop img{object-fit:contain;mask-image:none}
 }
 @media (min-width:760px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:2/1){
- .backdrop,.magic,.secrets{width:min(100%,165svh);height:auto;aspect-ratio:1672/941;inset:49% auto auto 50%;transform:translate(-50%,calc(-50% + var(--scrollstage,0px)))}
+ .backdrop,.magic,.secrets{width:min(100%,165svh);height:auto;aspect-ratio:1672/941;inset:49% auto auto 50%;transform:translate(-50%,-50%)}
 }
 
 /* The performers pivot behind the fixed front edge of the stage. */

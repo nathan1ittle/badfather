@@ -15,7 +15,7 @@ function tell(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=s
 function motion(s){
  still=s; root.classList.toggle('still',s);root.classList.toggle('allow',!s);
  $$('[data-motion]').forEach(b=>b.textContent=s?'Resume animation':'Pause animation');
- if(s){$('#iris').style.transform='';$('.house').style.removeProperty('--scrollstage')}
+ if(s)$('#iris').style.transform='';
 }
 motion(still);reduced.addEventListener?.('change',e=>motion(e.matches));
 $$('[data-motion]').forEach(b=>b.onclick=()=>motion(!still))
@@ -77,15 +77,18 @@ for(const a of $$('#map nav a,.hot[href]')){
 }
 const mast=$('#mast'),house=$('.stage'),links=$$('.links a[href^="#"]');
 const stops=links.map(a=>$(a.getAttribute('href')));
-let tick=false;
+let tick=false,activeStop;
 function syncMast(){
  tick=false;
- let y=scrollY;
- mast.classList.toggle('compact',y>house.offsetHeight*.47);
- if(!still && y<house.offsetHeight*1.14)$('.house').style.setProperty('--scrollstage',Math.max(y*.18,0)+'px');
- let ix=stops.findLastIndex(sec=>sec.getBoundingClientRect().top<innerHeight*.42);
- if(y+innerHeight>=document.documentElement.scrollHeight-6)ix=stops.length-1;
- links.forEach((a,i)=>i===ix?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ const y=scrollY,compact=y>house.offsetHeight*.47;
+ const ix=y+innerHeight>=document.documentElement.scrollHeight-6
+  ?stops.length-1:stops.findLastIndex(sec=>sec.getBoundingClientRect().top<innerHeight*.42);
+ if(mast.classList.contains('compact')!==compact)mast.classList.toggle('compact',compact);
+ if(ix!==activeStop){
+  links[activeStop]?.removeAttribute('aria-current');
+  links[ix]?.setAttribute('aria-current','location');
+  activeStop=ix;
+ }
 }
 function onScroll(){if(!tick)requestAnimationFrame(syncMast);tick=true}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',syncMast)
@@ -98,13 +101,6 @@ document.documentElement.onpointerleave=()=>$('#iris').style.transform='';
 for(const [j,[x,y,w]] of [[21,27,12],[4,37,9],[53,33,21],[82,40,10],[95,23,10],[17,47,15],[84,20,17],[49,45,9],[28,20,7],[9,48,6],[91,51,11],[74,26,9],[43,25,11],[58,21,6],[6,21,8]].entries()){
  let star=tag('i');star.innerHTML=icon('star');let node=star.firstChild;
  node.style.cssText='left:'+x+'%;top:'+y+'%;--w:'+w+'px;--s:'+(2+j*.11)+'s;--wait:-'+(j*1.4)+'s';$('#sky').append(node);
-}
-if('IntersectionObserver' in window){
- const scenes=new IntersectionObserver(items=>items.forEach(({isIntersecting,target})=>{
- if(!isIntersecting)return;
- turn(target,[{opacity:.43,transform:'translateY(34px)'},{opacity:1,transform:'none'}],770);scenes.unobserve(target)
- }),{threshold:.075});
- $$('.scene>.wrap,.street').forEach(el=>scenes.observe(el));
 }
 const ep='https://music.apple.com/au/album/demonstration-ep/1281565945';
 const audio=new Audio();audio.preload='none';
@@ -381,19 +377,6 @@ tourFlip.onclick=()=>{
  tourFlip.setAttribute('aria-label',photo?'Show the Correction Tour illustration':'Show the original Correction Tour photograph');
 };
 
-// The three pairs share a single original costume sheet.
-let look=1;
-const roles=['The Correction Tour','In concert','On the road','At the palace'];
-$('#costumes').onclick=()=>{
- look=look%3+1;
- const face=$('.couple img');
- face.style.objectPosition=['center','left','center','right'][look];
- face.alt=['Amy with her cigarette holder. Nathan with an upright keyboard.','X and Y with their red scarves.','X and Y as bikers in black leather.','X and Y in royal dress.'][look];
- $('#role').textContent=roles[look];
- turn(face,[{transform:'translateY(45%)',opacity:0},{transform:'translateY(-3%)',opacity:1,offset:.76},{transform:'none'}],475)
-};
-
-
 // Keep the timing of the transformation relative to the first view of the road.
 const street=$('#frosty-dan'),customer=$('#customer');
 let onStreet=false;
@@ -463,8 +446,8 @@ customer.onclick=()=>{
  }
  if('IntersectionObserver' in window && poses[0]?.animate){
   new IntersectionObserver(([entry])=>{
-   visible=entry.intersectionRatio>.15;schedulePose();
-  },{threshold:[0,.16]}).observe($('#home'));
+   visible=entry.isIntersecting;schedulePose();
+  }).observe($('#home'));
   document.addEventListener('visibilitychange',schedulePose);
   new MutationObserver(schedulePose).observe(root,{attributes:true,attributeFilter:['class']});
  }
